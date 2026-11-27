@@ -1,0 +1,10 @@
+{
+  "name": "abyss-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js",
+    "build": "node build.cjs"
+  }
+}

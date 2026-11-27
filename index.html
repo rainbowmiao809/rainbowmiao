@@ -1,0 +1,610 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>rainbow miao — portfolio</title>
+<meta name="description" content="rainbow miao 的个人主页：独立开发、交互与视觉，以及同时间线科幻世界观《黯灭辉煌》。" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --ink: #f5f3ef;
+    --muted: #9a97a6;
+    --line: rgba(255, 255, 255, .14);
+    --edge: clamp(20px, 5vw, 64px);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", serif;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+
+  /* 背景 */
+  .stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .aurora {
+    position: absolute; inset: -25%;
+    background:
+      radial-gradient(38% 32% at 72% 18%, rgba(255, 62, 134, .50), transparent 68%),
+      radial-gradient(34% 30% at 86% 40%, rgba(255, 176, 32, .36), transparent 68%),
+      radial-gradient(36% 32% at 62% 60%, rgba(0, 209, 167, .30), transparent 68%),
+      radial-gradient(32% 28% at 80% 10%, rgba(106, 92, 255, .45), transparent 68%);
+    filter: blur(70px); opacity: .5; animation: drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate3d(-2%, 1%, 0) scale(1); }
+    to   { transform: translate3d(3%, -2%, 0) scale(1.08); }
+  }
+  .glow {
+    position: absolute; left: 50%; top: 30%; width: 46vmax; height: 46vmax; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.09), transparent 62%);
+    translate: -50% -50%; mix-blend-mode: screen;
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 30%, transparent 42%, rgba(5,5,8,.86) 100%);
+  }
+
+  .page { position: relative; z-index: 1; display: flex; flex-direction: column;
+    min-height: 100svh; padding: clamp(24px, 4vw, 48px) var(--edge) 0; }
+
+  header { display: flex; align-items: center; gap: 14px;
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  header .rule { flex: 1; height: 1px; background: var(--line); }
+  header .nav { color: var(--ink); text-decoration: none; padding-bottom: 2px;
+    border-bottom: 1px solid rgba(255,255,255,.28); transition: border-color .3s, color .3s; }
+  header .nav:hover { border-color: #ffc65c; color: #ffd9e6; }
+  header .nav:focus-visible { outline: 1px solid #6aa7ff; outline-offset: 4px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4fd1a5;
+    box-shadow: 0 0 0 0 rgba(79,209,165,.6); animation: pulse 2.6s infinite; }
+  @keyframes pulse {
+    70%  { box-shadow: 0 0 0 9px rgba(79,209,165,0); }
+    100% { box-shadow: 0 0 0 0 rgba(79,209,165,0); }
+  }
+
+  /* 首屏 */
+  main { flex: 1; display: flex; flex-direction: column; }
+  .hero { min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: center;
+    padding-block: clamp(40px, 8vh, 96px); }
+  .bar { width: 64px; height: 3px; border-radius: 3px; margin-bottom: 26px;
+    background: linear-gradient(90deg, #ff5f7e, #ffc65c, #4fd1a5, #6aa7ff); }
+  .eyebrow { margin: 0 0 22px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; font-weight: 400; line-height: .86; letter-spacing: -.035em;
+    font-family: var(--serif); font-size: clamp(64px, 13vw, 190px); }
+  h1 span { display: block; }
+  h1 span:last-child { margin-left: clamp(28px, 9vw, 150px); }
+  h1 em { font-style: italic;
+    background: linear-gradient(100deg, #fff 0%, #ffd9e6 38%, #d8f3ff 66%, #fff 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .lede { margin: clamp(26px, 4vh, 40px) 0 0; max-width: 32ch;
+    font-size: clamp(14px, 1.5vw, 17px); line-height: 1.85; color: #c9c5cf; }
+  .hero__actions { margin-top: clamp(30px, 5vh, 52px); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--ink); font-size: 13px; letter-spacing: .1em;
+    padding: 12px 20px; border: 1px solid rgba(255,255,255,.34); border-radius: 999px;
+    transition: border-color .3s, background .3s, color .3s; }
+  .cta:hover { border-color: #ffc65c; background: rgba(255,198,92,.08); }
+  .cta:focus-visible { outline: 1px solid #6aa7ff; outline-offset: 4px; }
+  .cta span { color: #ffc65c; }
+  .cta--mail { border-color: transparent; padding-left: 0; padding-right: 0; color: #c9c5cf;
+    border-bottom: 1px solid rgba(255,255,255,.22); border-radius: 0; }
+  .cta--mail:hover { background: none; border-bottom-color: #ffd9e6; color: #ffd9e6; }
+  .hero__meta { margin-top: clamp(28px, 5vh, 56px); display: flex; gap: 22px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #8f8b9a; }
+  .hero__meta b { color: #ddd9e2; font-weight: 500; }
+
+  /* 通用分节 */
+  .sec { border-top: 1px solid var(--line); padding: clamp(48px, 9vh, 110px) 0 clamp(40px, 7vh, 90px); }
+  .sec__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(26px, 4vh, 44px); }
+  .sec__no { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: #8f8b9a; }
+  .sec__title { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(26px, 4.2vw, 52px); line-height: 1.12; }
+  .sec__note { margin-left: auto; max-width: 30ch; font-size: 12px; line-height: 1.8; color: var(--muted); text-align: right; }
+
+  /* 关于 */
+  .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+  .about__text p { margin: 0 0 18px; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.9; color: #cdc9d3; max-width: 46ch; }
+  .about__text p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+  .traits { display: grid; gap: 12px; align-content: start; }
+  .trait { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: rgba(255,255,255,.02); }
+  .trait b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .04em; margin-bottom: 6px; }
+  .trait span { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
+  /* 黯灭辉煌 */
+  .abyss__lead { max-width: 56ch; }
+  .abyss__lead p { margin: 0 0 16px; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.9; color: #cdc9d3; }
+  .abyss__quote { margin: 26px 0 0; padding-left: 18px; border-left: 2px solid rgba(255,198,92,.55);
+    font-family: var(--serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.7; color: #e7e2da; }
+  .works { margin: clamp(30px, 4vh, 46px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .work__no { font-family: var(--mono); font-size: 11px; color: #8f8b9a; }
+  .work__name { font-size: 15px; }
+  .work__tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+  .abyss__links { margin-top: 26px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .abyss__links a { color: #ddd9e2; text-decoration: none; font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.24); padding-bottom: 3px; }
+  .abyss__links a:hover { border-color: #ffc65c; }
+
+  /* 喜好 */
+  .likes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .like { border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; }
+  .like b { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+    text-transform: uppercase; color: #8f8b9a; margin-bottom: 10px; }
+  .like p { margin: 0; font-size: 14px; line-height: 1.8; color: #cdc9d3; }
+
+  /* 小游戏 */
+  .game__wrap { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #07070b; }
+  canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .game__hud { position: absolute; inset: 14px 16px auto 16px; display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: #8d8a99; pointer-events: none; }
+  .game__hint { position: absolute; inset: auto 0 14px 0; text-align: center;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #8f8b9a; pointer-events: none; }
+  .game__foot { margin-top: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted); }
+  .game__foot button { background: none; border: 1px solid var(--line); color: #ddd9e2;
+    font: inherit; font-size: 12px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .game__foot button:hover { border-color: rgba(255,255,255,.4); }
+
+  /* 联系 */
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px);
+    background: rgba(255,255,255,.02); }
+  .card b { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+    text-transform: uppercase; color: #8f8b9a; margin-bottom: 12px; }
+  .card a { color: var(--ink); text-decoration: none; font-size: clamp(16px, 2vw, 21px);
+    font-family: var(--serif); word-break: break-all; }
+  .card a:hover { color: #ffd9e6; }
+  .card p { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); margin-top: clamp(40px, 7vh, 80px);
+    padding: 22px 0 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8f8b9a; }
+
+  /* 滚动进场 */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; }
+    .likes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec__note { display: none; }
+  }
+  @media (max-width: 720px) {
+    .likes { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    h1 span:last-child { margin-left: 12vw; }
+    .work { grid-template-columns: 44px minmax(0, 1fr); }
+    .work__tag { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .aurora, .dot { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="glow" id="glow"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <div class="page">
+    <header>
+      <span>Portfolio</span>
+      <span class="rule"></span>
+      <a class="nav" href="abyss/index.html" data-page="abyss">黯灭辉煌 ↗</a>
+      <span class="dot"></span>
+      <span>2026</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="bar" aria-hidden="true"></div>
+        <p class="eyebrow">独立开发者 · 交互与视觉</p>
+        <h1>
+          <span>rainbow</span>
+          <span><em>miao</em></span>
+        </h1>
+        <p class="lede">做能被点开、能走动、也值得被记住的东西。喜欢干净的结构，和一点点意外的颜色。</p>
+        <div class="hero__actions">
+          <a class="cta" href="abyss/index.html" data-page="abyss">进入 黯灭辉煌 <span aria-hidden="true">↗</span></a>
+          <a class="cta cta--mail" href="mailto:3815337361@qq.com">3815337361@qq.com</a>
+        </div>
+        <div class="hero__meta">
+          <span>地点 <b>探月学校 · 高一</b></span>
+          <span>在做 <b>同时间线科幻世界观</b></span>
+          <span>方式 <b>手写代码 + AI 协作</b></span>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="about">
+        <div class="sec__head">
+          <span class="sec__no">01 / ABOUT</span>
+          <h2 class="sec__title">关于我</h2>
+          <p class="sec__note">与其贴标签，不如说清楚我做事的样子。</p>
+        </div>
+        <div class="about">
+          <div class="about__text">
+            <p>我是 rainbow miao，探月学校高一学生。平时把时间花在写代码、做界面和搭一个自己的科幻世界上。</p>
+            <p>做东西的时候比较较真：一个间距不对、一层遮挡反了，会一直改到顺眼为止。好奇心也重，看到没见过的工具就想上手试一遍，哪怕最后只用上其中一小块。</p>
+            <p>现在把 AI 当成协作对象而不是答案机器：出主意、查资料、改代码都一起过一遍，但判断和取舍仍然自己做。</p>
+          </div>
+          <div class="traits">
+            <div class="trait"><b>较真 · 细节控</b><span>会为一个圆角、一处层序反复改，直到它不再刺眼。</span></div>
+            <div class="trait"><b>好奇 · 什么都想试</b><span>新工具先上手再说，试错比观望便宜。</span></div>
+            <div class="trait"><b>用 AI 做事</b><span>把它当同事：提方案、挑毛病，最终决定权在我。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="contact">
+        <div class="sec__head">
+          <span class="sec__no">02 / CONTACT</span>
+          <h2 class="sec__title">找我</h2>
+          <p class="sec__note">合作、提问、或者只是想说句话都可以。</p>
+        </div>
+        <div class="contact">
+          <div class="card">
+            <b>PERSONAL</b>
+            <a href="mailto:3815337361@qq.com">3815337361@qq.com</a>
+            <p>个人邮箱，写清楚来意我会回。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="abyss">
+        <div class="sec__head">
+          <span class="sec__no">03 / PROJECT</span>
+          <h2 class="sec__title">黯灭辉煌</h2>
+          <p class="sec__note">小说、游戏、音乐三条线共用同一套坐标。</p>
+        </div>
+        <div class="abyss__lead">
+          <p>一个同时间线的科幻世界观：所有作品都发生在同一片宇宙里，彼此互为注脚。小说负责纵深，游戏负责可走进去，音乐负责情绪的那一层。</p>
+          <p>目前以世界观为骨架推进，三个方向并行，先把坐标定准，再往上长作品。</p>
+          <blockquote class="abyss__quote">一切文明的辉煌之光，都必然投下同样深重的阴影。</blockquote>
+        </div>
+        <ol class="works">
+          <li class="work"><span class="work__no">01</span><span class="work__name">《黯灭辉煌：重启》</span><span class="work__tag">NOVEL</span></li>
+          <li class="work"><span class="work__no">02</span><span class="work__name">《深渊综合体》</span><span class="work__tag">GAME</span></li>
+          <li class="work"><span class="work__no">03</span><span class="work__name">《黯灭辉煌：裂隙之间》</span><span class="work__tag">GAME</span></li>
+        </ol>
+        <div class="abyss__links">
+          <a href="abyss/index.html" data-page="abyss">作者档案 ↗</a>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="likes">
+        <div class="sec__head">
+          <span class="sec__no">04 / TASTE</span>
+          <h2 class="sec__title">喜欢的东西</h2>
+          <p class="sec__note">四类，基本覆盖我平时输入的东西。</p>
+        </div>
+        <div class="likes">
+          <div class="like"><b>GAMES</b><p>偏独立与叙事向，喜欢靠机制讲故事的解法。</p></div>
+          <div class="like"><b>ANIME / MANGA</b><p>看分镜、看设定，也看别人怎么把世界观塞进画面。</p></div>
+          <div class="like"><b>MUSIC</b><p>后摇、电子、OST，写东西时循环同一张专辑。</p></div>
+          <div class="like"><b>READING</b><p>阅读与世界观设定，自己也搭同一时间线的宇宙。</p></div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="game">
+        <div class="sec__head">
+          <span class="sec__no">05 / PLAY</span>
+          <h2 class="sec__title">裂隙跑酷</h2>
+          <p class="sec__note">从我的世界里拆出来的一小段。空格或点击跳跃，↓ 下蹲。</p>
+        </div>
+        <div class="game__wrap">
+          <canvas id="run" width="1440" height="420" aria-label="裂隙跑酷小游戏"></canvas>
+          <div class="game__hud"><span>DIST <b id="score">0000</b></span><span>BEST <b id="best">0000</b></span></div>
+          <div class="game__hint" id="hint">按空格 / 点击开始</div>
+        </div>
+        <div class="game__foot">
+          <span>主角是一只跑得很快的猫。撞上裂隙就结束，速度会越来越快。</span>
+          <button id="restart" type="button">重新开始</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 rainbow miao</span>
+      <span>hand-coded · no autopilot</span>
+    </footer>
+  </div>
+
+  <script>
+    /* 光标跟随 */
+    (() => {
+      const glow = document.getElementById('glow');
+      if (!glow) return;
+      if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let tx = innerWidth / 2, ty = innerHeight * 0.3, cx = tx, cy = ty;
+      addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+      (function loop() {
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        glow.style.left = cx + 'px'; glow.style.top = cy + 'px';
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    /* 滚动进场 */
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('on')); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    })();
+
+    /* 裂隙跑酷 */
+    (() => {
+      const cv = document.getElementById('run');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const scoreEl = document.getElementById('score');
+      const bestEl = document.getElementById('best');
+      const hintEl = document.getElementById('hint');
+
+      let W = 1440, H = 420, DPR = 1, GROUND = H - 62, GRAV = 2600, JUMP = -880, SCALE = 1;
+
+      const cat = { x: 190, y: GROUND, vy: 0, w: 62, h: 64, duck: 0, air: false };
+      let speed = 430, dist = 0, best = Number(localStorage.getItem('rainbow-run-best') || 0);
+      let state = 'idle', obstacles = [], t = 0, spawn = 0, dust = [], last = 0, raf = 0, visible = false;
+
+      // 按容器宽度自适应：手机上也保持可玩高度，而不是压成一条
+      function fit() {
+        const cssW = Math.max(320, Math.round(cv.clientWidth || 1440));
+        const cssH = Math.round(Math.max(220, Math.min(420, cssW * 0.33)));
+        W = cssW; H = cssH;
+        DPR = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = W * DPR; cv.height = H * DPR;
+        cv.style.height = cssH + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        SCALE = H / 420;
+        GROUND = H - 62 * SCALE;
+        GRAV = 2600 * SCALE;
+        JUMP = -880 * SCALE;
+        cat.x = Math.round(W * 0.14);
+        cat.w = 62 * SCALE;
+        cat.h = 64 * SCALE;
+        cat.y = GROUND;
+        obstacles = [];
+      }
+      fit();
+      addEventListener('resize', fit);
+
+      bestEl.textContent = String(best).padStart(4, '0');
+
+      const rnd = (a, b) => a + Math.random() * (b - a);
+
+      function reset() {
+        speed = 430; dist = 0; obstacles = []; t = 0; spawn = 0; dust = [];
+        cat.y = GROUND; cat.vy = 0; cat.duck = 0; cat.air = false;
+        scoreEl.textContent = '0000';
+      }
+
+      function start() {
+        if (state === 'run') return;
+        reset(); state = 'run'; hintEl.textContent = '空格 / ↑ 跳，↓ 蹲';
+        last = performance.now();
+        if (!raf) raf = requestAnimationFrame(loop);
+      }
+
+      function jump() {
+        if (state === 'idle' || state === 'over') { start(); return; }
+        if (!cat.air) { cat.vy = JUMP; cat.air = true; }
+      }
+
+      function duck(on) {
+        if (state !== 'run') return;
+        cat.duck = on ? 1 : 0;
+      }
+
+      function spawnOne() {
+        const tall = Math.random() < 0.28;
+        obstacles.push({
+          x: W + 60,
+          w: (tall ? rnd(22, 30) : rnd(30, 44)) * SCALE,
+          h: (tall ? rnd(70, 104) : rnd(34, 56)) * SCALE,
+          kind: Math.random() < 0.5 ? 'rift' : 'block'
+        });
+      }
+
+      function hits(o) {
+        const ch = cat.duck ? cat.h * 0.55 : cat.h;
+        const cy = GROUND - ch;
+        const cb = { x: cat.x - cat.w / 2 + 8, y: cy + 6, w: cat.w - 16, h: ch - 8 };
+        const ob = { x: o.x + 4, y: GROUND - o.h, w: o.w - 8, h: o.h };
+        return cb.x < ob.x + ob.w && cb.x + cb.w > ob.x && cb.y < ob.y + ob.h && cb.y + cb.h > ob.y;
+      }
+
+      function over() {
+        state = 'over';
+        const m = Math.floor(dist / 10);
+        if (m > best) { best = m; localStorage.setItem('rainbow-run-best', String(best)); bestEl.textContent = String(best).padStart(4, '0'); }
+        hintEl.textContent = '撞上裂隙了 · 按空格再来一次';
+      }
+
+      function drawCat() {
+        const ch = cat.duck ? cat.h * 0.55 : cat.h;
+        const w = cat.duck ? cat.w * 1.18 : cat.w;
+        const x = cat.x, y = GROUND - ch;
+        const bob = state === 'run' && !cat.air ? Math.sin(t * 18) * 2 * SCALE : 0;
+
+        ctx.save();
+        ctx.translate(x, y + bob);
+        ctx.fillStyle = '#f5f3ef';
+
+        // 身体
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, ch * 0.34, w, ch * 0.62, 14);
+        ctx.fill();
+
+        // 头
+        ctx.beginPath();
+        ctx.arc(w * 0.28, ch * 0.3, ch * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 耳朵
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, ch * 0.12);
+        ctx.lineTo(w * 0.23, -ch * 0.02);
+        ctx.lineTo(w * 0.31, ch * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        // 尾巴
+        ctx.beginPath();
+        ctx.moveTo(-w / 2 + 4, ch * 0.5);
+        ctx.quadraticCurveTo(-w / 2 - 26, ch * 0.34 + Math.sin(t * 12) * 5, -w / 2 - 18, ch * 0.08);
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = '#f5f3ef';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // 腿
+        const swing = cat.air ? 6 : Math.sin(t * 20) * 7;
+        ctx.fillRect(-w * 0.3, ch * 0.9, 9, ch * 0.12 + swing * 0.3);
+        ctx.fillRect(w * 0.12, ch * 0.9, 9, ch * 0.12 - swing * 0.3);
+        ctx.restore();
+      }
+
+      function loop(now) {
+        raf = requestAnimationFrame(loop);
+        if (!visible) { raf = 0; return; }
+        const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
+        last = now;
+
+        ctx.clearRect(0, 0, W, H);
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#08080d');
+        bg.addColorStop(1, '#05050a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 远景刻度线
+        ctx.strokeStyle = 'rgba(255,255,255,.045)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 12; i++) {
+          const x = ((i * 140 - (dist * 0.18) % 140) % (W + 140)) - 70;
+          ctx.beginPath(); ctx.moveTo(x, 40); ctx.lineTo(x, GROUND - 20); ctx.stroke();
+        }
+
+        // 地面
+        ctx.strokeStyle = 'rgba(255,255,255,.22)';
+        ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(W, GROUND); ctx.stroke();
+
+        if (state === 'run') {
+          t += dt;
+          const K = Math.max(0.45, W / 1440);
+          const base = Math.min(760, 430 + dist * 0.012);
+          speed = base * K;
+          dist += base * dt;
+          scoreEl.textContent = String(Math.floor(dist / 10)).padStart(4, '0');
+
+          // 物理
+          cat.vy += GRAV * dt;
+          cat.y += cat.vy * dt;
+          if (cat.y >= GROUND) { cat.y = GROUND; cat.vy = 0; if (cat.air) cat.air = false; }
+
+          // 生成
+          spawn -= dt;
+          if (spawn <= 0) { spawnOne(); spawn = rnd(0.75, 1.35) * (430 / base) + 0.35; }
+
+          // 更新障碍
+          obstacles.forEach(o => { o.x -= speed * dt; });
+          obstacles = obstacles.filter(o => o.x + o.w > -40);
+          for (const o of obstacles) if (hits(o)) { over(); break; }
+        }
+
+        // 绘制障碍
+        for (const o of obstacles) {
+          const y = GROUND - o.h;
+          if (o.kind === 'rift') {
+            ctx.fillStyle = 'rgba(255,95,126,.85)';
+            ctx.beginPath();
+            ctx.moveTo(o.x, GROUND);
+            ctx.lineTo(o.x + o.w * 0.45, y);
+            ctx.lineTo(o.x + o.w, GROUND);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,217,230,.5)';
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = 'rgba(255,255,255,.10)';
+            ctx.strokeStyle = 'rgba(255,255,255,.45)';
+            ctx.beginPath();
+            ctx.roundRect(o.x, y, o.w, o.h, 4);
+            ctx.fill(); ctx.stroke();
+          }
+        }
+
+        drawCat();
+
+        // 尘土
+        if (state === 'run' && !cat.air) {
+          dust.push({ x: cat.x - 30, y: GROUND - 2, vx: -rnd(30, 80), life: 1 });
+        }
+        dust.forEach(d => { d.x += d.vx * 0.016; d.life -= 0.02; });
+        dust = dust.filter(d => d.life > 0);
+        ctx.fillStyle = 'rgba(255,255,255,.35)';
+        dust.forEach(d => { ctx.globalAlpha = d.life * 0.5; ctx.fillRect(d.x, d.y, 2, 2); });
+        ctx.globalAlpha = 1;
+
+        if (state === 'over') {
+          ctx.fillStyle = 'rgba(5,5,10,.55)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f5f3ef';
+          ctx.font = '500 30px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('裂隙合上了你的路', W / 2, H / 2 - 6);
+          ctx.fillStyle = '#9a97a6';
+          ctx.font = '13px ui-monospace, Consolas, monospace';
+          ctx.fillText('按空格 / 点击重来', W / 2, H / 2 + 26);
+        }
+
+        if (state === 'idle') {
+          ctx.fillStyle = 'rgba(5,5,10,.35)';
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      // 输入
+      addEventListener('keydown', e => {
+        const tag = e.target && e.target.tagName;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag || '')) return;
+        if (!visible) return;
+        if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jump(); }
+        if (e.code === 'ArrowDown') { e.preventDefault(); duck(true); }
+      });
+      addEventListener('keyup', e => { if (e.code === 'ArrowDown') duck(false); });
+      cv.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+      document.getElementById('restart').addEventListener('click', () => { state = 'idle'; reset(); start(); });
+
+      // 只在可见时运行
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            visible = en.isIntersecting;
+            if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+          });
+        }, { threshold: 0.08 }).observe(cv);
+      } else { visible = true; raf = requestAnimationFrame(loop); }
+
+      // 首帧
+      visible = true;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
+
