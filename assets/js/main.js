@@ -136,6 +136,15 @@
     });
   }
 
+  const soundtracks = document.querySelectorAll(".soundtrack");
+  soundtracks.forEach((track) => {
+    track.addEventListener("play", () => {
+      soundtracks.forEach((other) => {
+        if (other !== track) other.pause();
+      });
+    });
+  });
+
   const setOpenItem = (nextItem) => {
     items.forEach((item) => {
       const open = item === nextItem;
@@ -151,6 +160,7 @@
       if (drawer) {
         drawer.setAttribute("aria-hidden", String(!open));
         drawer.toggleAttribute("inert", !open);
+        if (!open) drawer.querySelectorAll(".soundtrack").forEach((track) => track.pause());
       }
     });
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>FAX OFFICIAL ARCHIVE</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="official.css">
+</head>
+<body>
+  <div class="official-app" id="official-app">
+    <div class="win">
+      <header class="win__titlebar">
+        <div class="win__identity">
+          <span class="win__icon">F</span>
+          <span class="win__title">FAX OFFICIAL ARCHIVE</span>
+          <span class="win__restricted">RESTRICTED</span>
+        </div>
+        <div class="win__visitor"><span class="win__dot" aria-hidden="true"></span> VISITOR / TEMPORARY</div>
+        <div class="win__controls" aria-hidden="true">
+          <span>—</span><span>□</span><button id="win-close" type="button" aria-label="退出官员档案">×</button>
+        </div>
+      </header>
+
+      <nav class="win__menubar" aria-label="档案菜单">
+        <span>FILE</span>
+        <span>VIEW</span>
+        <span>ACCESS</span>
+        <span>HELP</span>
+        <span class="win__menu-audit">AUDIT / LOGGING</span>
+      </nav>
+
+      <div class="win__content">
+        <aside class="win__tree" aria-label="档案目录">
+          <p class="tree__heading">CLASSIFIED FILES</p>
+          <div class="tree__group">
+            <p class="tree__label">B-SITE / 4D809b</p>
+            <button class="tree__item is-active" type="button" data-doc="b-site"><span class="tree__icon">▤</span><span>行星档案 / B-SITE</span><span class="tree__no">001</span></button>
+          </div>
+          <div class="tree__group">
+            <p class="tree__label">PROGRAMS</p>
+            <button class="tree__item" type="button" data-doc="clones"><span class="tree__icon">▤</span><span>克隆计划 / E-O-M</span><span class="tree__no">002</span></button>
+            <button class="tree__item" type="button" data-doc="incident"><span class="tree__icon">▤</span><span>裂隙事变 / INCIDENT</span><span class="tree__no">003</span></button>
+            <button class="tree__item" type="button" data-doc="war"><span class="tree__icon">▤</span><span>低烈度战争 / WAR</span><span class="tree__no">004</span></button>
+            <button class="tree__item" type="button" data-doc="prisoners"><span class="tree__icon">▤</span><span>战俘处置 / PRISONERS</span><span class="tree__no">005</span></button>
+            <button class="tree__item" type="button" data-doc="media"><span class="tree__icon">▤</span><span>叙事控制 / MEDIA</span><span class="tree__no">006</span></button>
+            <button class="tree__item" type="button" data-doc="ground-base"><span class="tree__icon">▤</span><span>地面基地 / PERSONNEL</span><span class="tree__no">010</span></button>
+          </div>
+          <div class="tree__group">
+            <p class="tree__label">RECORDS</p>
+            <button class="tree__item" type="button" data-doc="homeworld"><span class="tree__icon">▤</span><span>母星 / 4D809a</span><span class="tree__no">007</span></button>
+            <button class="tree__item" type="button" data-doc="weapons"><span class="tree__icon">▤</span><span>军械 / WEAPONS</span><span class="tree__no">008</span></button>
+            <button class="tree__item" type="button" data-doc="audit"><span class="tree__icon">▤</span><span>访问日志 / AUDIT</span><span class="tree__no">009</span></button>
+          </div>
+        </aside>
+
+        <main class="win__doc" id="doc-pane">
+          <div class="doc__head">
+            <span class="doc__id" id="doc-id">FAX-BS-001</span>
+            <span class="doc__class" id="doc-class">OFFICIAL / EYES ONLY</span>
+          </div>
+          <h1 class="doc__title" id="doc-title">4D809b / B-SITE</h1>
+          <p class="doc__sub" id="doc-sub">PLANETARY FILE / 行星档案</p>
+          <div class="doc__body" id="doc-body"></div>
+        </main>
+
+        <aside class="win__meta" aria-label="文档元数据">
+          <p class="meta__heading">METADATA</p>
+          <dl class="meta__list" id="meta-list"></dl>
+          <div class="meta__warning">
+            <p>ACCESS</p>
+            <strong>VISITOR / TEMPORARY</strong>
+            <span>未验证官员身份</span>
+          </div>
+        </aside>
+      </div>
+
+      <form class="win__command" id="official-form">
+        <span>FAX://OFFICIAL &gt;</span>
+        <input id="official-input" type="text" autocomplete="off" spellcheck="false" aria-label="输入官员档案指令">
+        <span class="win__feedback" id="command-feedback">TYPE HELP</span>
+      </form>
+
+      <footer class="win__status">
+        <span>ACCESS / VISITOR — TEMPORARY</span>
+        <span>AUDIT / LOGGING</span>
+        <span>734-BSITE / 2083.09.14</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../armory-data.js" defer></script>
+  <script src="ground-base-data.js" defer></script>
+  <script src="official.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="FAX 星际科技物流：阵列式电磁投射、星际物流、殖民基建与外勤产品。">
+  <title>FAX 星际科技物流</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="fax.css">
+</head>
+<body class="is-entry">
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <div class="entry" id="entry" aria-label="FAX 安全接入">
+    <div class="entry__stage">
+      <div class="entry__brand" id="entry-brand">
+        <div class="entry__mark-wrap">
+          <div class="entry__mark">FAX</div>
+          <div class="entry__scan" aria-hidden="true"></div>
+        </div>
+        <p class="entry__brand-name">星际科技物流</p>
+        <p class="entry__brand-en">INTERSTELLAR LOGISTICS</p>
+      </div>
+
+      <section class="entry__panel" id="entry-panel" aria-labelledby="security-title">
+        <div class="entry__panel-head">
+          <span>SECURITY GATE / 接入校验</span>
+          <span>FAX-SEC-01</span>
+        </div>
+        <h2 id="security-title">外部访问校验</h2>
+        <div class="entry__scanner">
+          <svg class="scanner" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="scanner__track" cx="32" cy="32" r="27"></circle>
+            <circle class="scanner__progress" cx="32" cy="32" r="27"></circle>
+            <path class="scanner__check" d="M20 33 L28 41 L45 24"></path>
+          </svg>
+          <div class="entry__scan-copy">
+            <p class="entry__scan-label" id="scan-label">恶意脚本筛查</p>
+            <p class="entry__scan-status" id="scan-status" aria-live="polite">扫描中</p>
+          </div>
+        </div>
+        <ul class="entry__checks">
+          <li data-check="0"><span class="check-dot"></span><span>恶意脚本筛查</span><em>PENDING</em></li>
+          <li data-check="1"><span class="check-dot"></span><span>身份标识核验</span><em>PENDING</em></li>
+          <li data-check="2"><span class="check-dot"></span><span>链路完整性</span><em>PENDING</em></li>
+        </ul>
+        <label class="consent" id="consent-label">
+          <input type="checkbox" id="consent" disabled>
+          <span class="consent__box" aria-hidden="true"></span>
+          <span>我已阅读并同意《FAX 外部接入协议》</span>
+        </label>
+      </section>
+    </div>
+
+    <div class="entry__logs" id="entry-logs" aria-hidden="true"></div>
+    <button class="entry__skip" id="entry-skip" type="button" hidden>SKIP / 跳过接入</button>
+
+    <div class="entry__opening" id="entry-opening" aria-hidden="true">
+      <div class="entry__opening-inner">
+        <div class="entry__opening-mark">FAX</div>
+        <div class="entry__opening-line"></div>
+        <p class="entry__opening-slogan">电磁投射，重写星际距离</p>
+        <p class="entry__opening-sub">星际科技物流 · INTERSTELLAR LOGISTICS</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#home" data-view-link="home" aria-label="FAX 星际科技物流首页">
+        <span class="brand__mark">FAX</span>
+        <span class="brand__sep" aria-hidden="true"></span>
+        <span class="brand__name">星际科技物流</span>
+      </a>
+      <div class="topbar__right">
+        <span class="topbar__view" id="view-label">OVERVIEW</span>
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="topbar__status">LINK / STABLE</span>
+      </div>
+    </header>
+
+    <main class="app__main">
+      <section class="view view--home is-active" data-view="home" id="view-home" aria-labelledby="home-title">
+        <div class="home">
+          <div class="carousel" id="carousel" aria-label="FAX 企业展示">
+            <div class="carousel__slides">
+              <article class="slide is-active" data-slide="0" aria-hidden="false">
+                <div class="slide__copy">
+                  <p class="kicker">01 / POSITIONING</p>
+                  <h1 id="home-title">以电磁投射，<br>重构星际物流。</h1>
+                  <p class="slide__text">FAX 星际科技物流股份有限公司，以阵列式电磁投射技术为核心，提供星际物流、殖民基建与外勤产品。</p>
+                  <p class="slide__small">SLOGAN / 待补充</p>
+                </div>
+                <div class="slide__visual" aria-hidden="true">
+                  <svg class="orbit" viewBox="0 0 420 420" fill="none">
+                    <circle cx="210" cy="210" r="172" stroke="currentColor" stroke-opacity=".16"/>
+                    <circle cx="210" cy="210" r="128" stroke="currentColor" stroke-opacity=".2"/>
+                    <circle cx="210" cy="210" r="78" stroke="currentColor" stroke-opacity=".28"/>
+                    <path d="M38 210H382M210 38V382" stroke="currentColor" stroke-opacity=".1"/>
+                    <path d="M92 92L328 328M328 92L92 328" stroke="currentColor" stroke-opacity=".07"/>
+                    <circle cx="338" cy="142" r="4" fill="#2D7DFF"/>
+                    <circle cx="82" cy="278" r="3" fill="#EEF3F7" fill-opacity=".7"/>
+                    <path d="M82 278C145 224 253 182 338 142" stroke="#2D7DFF" stroke-opacity=".7" stroke-dasharray="3 7"/>
+                    <circle cx="210" cy="210" r="8" stroke="#EEF3F7" stroke-opacity=".7"/>
+                    <path d="M210 176V244M176 210H244" stroke="#EEF3F7" stroke-opacity=".5"/>
+                    <text x="332" y="128" fill="#7E8A96" font-size="9" letter-spacing="2">NODE A-07</text>
+                    <text x="42" y="300" fill="#7E8A96" font-size="9" letter-spacing="2">COLONY C-07</text>
+                  </svg>
+                  <span class="visual__tag">PROJECTION RANGE / 4.2 AU</span>
+                </div>
+              </article>
+
+              <article class="slide" data-slide="1" aria-hidden="true" inert>
+                <div class="slide__copy">
+                  <p class="kicker">02 / TECHNOLOGY</p>
+                  <h2>阵列式电磁投射</h2>
+                  <p class="slide__text">无化学推进剂，吨级载荷可在数小时内完成跨区域投送。投射阵列、接收锚点与航线校验组成一条可重复使用的地面运力网络。</p>
+                  <p class="slide__small">CORE SYSTEM / ARRAY PROJECTION</p>
+                </div>
+                <div class="slide__visual" aria-hidden="true">
+                  <svg class="diagram" viewBox="0 0 480 340" fill="none">
+                    <rect x="24" y="24" width="432" height="292" stroke="currentColor" stroke-opacity=".12"/>
+                    <path d="M24 110H456M24 196H456M24 282H456M120 24V316M240 24V316M360 24V316" stroke="currentColor" stroke-opacity=".06"/>
+                    <circle cx="102" cy="170" r="34" stroke="#EEF3F7" stroke-opacity=".5"/>
+                    <circle cx="102" cy="170" r="7" fill="#2D7DFF"/>
+                    <circle cx="378" cy="170" r="34" stroke="#EEF3F7" stroke-opacity=".5"/>
+                    <circle cx="378" cy="170" r="7" fill="#2D7DFF"/>
+                    <path d="M138 170H342" stroke="#2D7DFF" stroke-dasharray="5 7"/>
+                    <path d="M230 154L244 170L230 186" stroke="#2D7DFF"/>
+                    <path d="M102 136V114H138M378 136V114H342" stroke="currentColor" stroke-opacity=".3"/>
+                    <text x="74" y="226" fill="#7E8A96" font-size="9" letter-spacing="2">LAUNCH ARRAY</text>
+                    <text x="344" y="226" fill="#7E8A96" font-size="9" letter-spacing="2">RECEIVER</text>
+                    <text x="196" y="150" fill="#EEF3F7" fill-opacity=".75" font-size="9" letter-spacing="2">PAYLOAD / 2.4 T</text>
+                    <text x="196" y="204" fill="#7E8A96" font-size="9" letter-spacing="2">TRANSIT / 03:40</text>
+                  </svg>
+                  <span class="visual__tag">SCHEMATIC / 02</span>
+                </div>
+              </article>
+
+              <article class="slide" data-slide="2" aria-hidden="true" inert>
+                <div class="slide__copy">
+                  <p class="kicker">03 / CAREERS</p>
+                  <h2>加入下一次投射。</h2>
+                  <p class="slide__text">外勤物流、投射系统维护与殖民基建岗位开放中。我们寻找愿意把距离当作变量的人。</p>
+                  <button class="btn" type="button" data-view-link="recruitment">查看岗位 <span>→</span></button>
+                </div>
+                <div class="slide__visual slide__visual--careers" aria-hidden="true">
+                  <div class="career-mark">03</div>
+                  <p>OPEN POSITIONS</p>
+                  <span class="career-line"></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="carousel__foot">
+              <p class="carousel__index"><span id="slide-current">01</span> / 03</p>
+              <div class="carousel__dots" role="tablist" aria-label="轮播选择">
+                <button class="carousel__dot is-active" type="button" data-slide-to="0" aria-label="第 1 屏"><span></span></button>
+                <button class="carousel__dot" type="button" data-slide-to="1" aria-label="第 2 屏"><span></span></button>
+                <button class="carousel__dot" type="button" data-slide-to="2" aria-label="第 3 屏"><span></span></button>
+              </div>
+              <p class="carousel__auto">AUTO / 07S</p>
+            </div>
+          </div>
+
+          <nav class="mainnav" aria-label="主导航">
+            <div class="mainnav__item">
+              <button class="mainnav__link" type="button" data-view-link="about">
+                <span class="mainnav__no">01</span>
+                <span class="mainnav__label">关于我们</span>
+                <span class="mainnav__en">ABOUT</span>
+              </button>
+              <div class="mainnav__drop"><p>了解 FAX 的成立背景、技术路线与企业文化。</p><span>ENTER / →</span></div>
+            </div>
+            <div class="mainnav__item">
+              <button class="mainnav__link" type="button" data-view-link="news">
+                <span class="mainnav__no">02</span>
+                <span class="mainnav__label">新闻公告</span>
+                <span class="mainnav__en">NEWS</span>
+              </button>
+              <div class="mainnav__drop"><p>查看企业通知、安全规范与项目动态。</p><span>ENTER / →</span></div>
+            </div>
+            <div class="mainnav__item">
+              <button class="mainnav__link" type="button" data-view-link="logistics">
+                <span class="mainnav__no">03</span>
+                <span class="mainnav__label">物流服务</span>
+                <span class="mainnav__en">LOGISTICS</span>
+              </button>
+              <div class="mainnav__drop"><p>提交星际投射任务，进入下一段航线。</p><span>ENTER / →</span></div>
+            </div>
+            <div class="mainnav__item">
+              <button class="mainnav__link" type="button" data-view-link="products">
+                <span class="mainnav__no">04</span>
+                <span class="mainnav__label">产品目录</span>
+                <span class="mainnav__en">PRODUCTS</span>
+              </button>
+              <div class="mainnav__drop"><p>浏览外勤作业装备、勘探装备、基础设施与军械。</p><span>ENTER / →</span></div>
+            </div>
+            <div class="mainnav__item">
+              <button class="mainnav__link" type="button" data-action="employee">
+                <span class="mainnav__no">05</span>
+                <span class="mainnav__label">员工入口</span>
+                <span class="mainnav__en">EMPLOYEE</span>
+              </button>
+              <div class="mainnav__drop"><p>内部员工二次安全校验入口。</p><span>SECURE / →</span></div>
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      <section class="view view--page" data-view="about" id="view-about" aria-labelledby="about-title" aria-hidden="true" inert>
+        <div class="page">
+          <header class="page__head">
+            <button class="back" type="button" data-view-link="home">← 返回总览</button>
+            <p class="kicker">01 / ABOUT</p>
+            <h1 id="about-title">关于我们</h1>
+            <p class="page__intro">FAX 星际科技物流股份有限公司，以电磁投射为基础设施，连接地面城市、殖民地与外勤节点。</p>
+          </header>
+          <div class="about-grid">
+            <section class="about-col">
+              <p class="module-no">01 / HISTORY</p>
+              <h2>发展历程</h2>
+              <ol class="timeline">
+                <li><span>2061</span><p>FAX 在 4D809a 的地面设施成立，开始测试阵列式投射原型。</p></li>
+                <li><span>2068</span><p>完成首套民用投射阵列定型，建立城际大宗货物运输标准。</p></li>
+                <li><span>2074</span><p>首次完成吨级载荷跨区域投送，进入商业运营。</p></li>
+                <li><span>2078</span><p>地面节点网络扩展至多个殖民地，推出企业级仓储与配送服务。</p></li>
+                <li><span>2083</span><p>形成覆盖主要城市、殖民地与外勤节点的星际物流网络。</p></li>
+              </ol>
+            </section>
+            <section class="about-col">
+              <p class="module-no">02 / CULTURE</p>
+              <h2>企业文化</h2>
+              <p class="about-quote">精确、克制，<br>对距离保持敬畏。</p>
+              <p class="about-copy">我们相信每一次投射都是一次不可撤销的承诺。技术必须可被验证，流程必须可被追溯。</p>
+            </section>
+            <section class="about-col">
+              <p class="module-no">03 / VISION</p>
+              <h2>愿景使命</h2>
+              <p class="about-quote">让文明之间的物资流动，<br>不再受距离限制。</p>
+              <p class="about-copy">从地面城市到外环殖民地，FAX 将持续扩展可抵达的距离，并让每一次抵达都保持精确。</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="view view--page" data-view="news" id="view-news" aria-labelledby="news-title" aria-hidden="true" inert>
+        <div class="page">
+          <header class="page__head">
+            <button class="back" type="button" data-view-link="home">← 返回总览</button>
+            <p class="kicker">02 / NEWS</p>
+            <h1 id="news-title">新闻公告</h1>
+            <p class="page__intro">企业通知、安全规范与项目动态。</p>
+          </header>
+          <div class="filters" id="news-filters" role="tablist" aria-label="新闻分类">
+            <button class="filter is-active" type="button" data-news-cat="all" role="tab" aria-selected="true">全部</button>
+            <button class="filter" type="button" data-news-cat="notice" role="tab" aria-selected="false">企业通知</button>
+            <button class="filter" type="button" data-news-cat="safety" role="tab" aria-selected="false">安全规范</button>
+            <button class="filter" type="button" data-news-cat="project" role="tab" aria-selected="false">项目动态</button>
+          </div>
+          <div class="news-list" id="news-list"></div>
+        </div>
+      </section>
+
+      <section class="view view--page" data-view="logistics" id="view-logistics" aria-labelledby="logistics-title" aria-hidden="true" inert>
+        <div class="page">
+          <header class="page__head">
+            <button class="back" type="button" data-view-link="home">← 返回总览</button>
+            <p class="kicker">03 / LOGISTICS</p>
+            <h1 id="logistics-title">物流服务</h1>
+            <p class="page__intro">填写寄件信息，发布一次性星际投射任务。当前为本地演示，不会真实发送。</p>
+          </header>
+          <p class="demo-note">LOCAL SIMULATION / 数据仅保存在本机</p>
+          <form class="form-grid" id="logistics-form" novalidate>
+            <label class="field">
+              <span>发件节点</span>
+              <select name="origin" required>
+                <option value="">选择节点</option>
+                <option>城际物流节点 A-01</option>
+                <option>白垩地表基地 L-02</option>
+                <option>外环殖民地 C-07</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>接收节点</span>
+              <select name="destination" required>
+                <option value="">选择节点</option>
+                <option>城际物流节点 A-01</option>
+                <option>白垩地表基地 L-02</option>
+                <option>外环殖民地 C-07</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>货物类别</span>
+              <select name="cargo" required>
+                <option value="">选择类别</option>
+                <option>常规物资</option>
+                <option>精密设备</option>
+                <option>生物样本</option>
+                <option>外勤单位</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>载荷质量 / KG</span>
+              <input name="mass" type="number" min="1" max="2400" placeholder="例如 240" required>
+            </label>
+            <label class="field">
+              <span>体积 / M³</span>
+              <input name="volume" type="number" min="1" max="80" placeholder="例如 6" required>
+            </label>
+            <label class="field">
+              <span>优先级</span>
+              <select name="priority" required>
+                <option value="">选择优先级</option>
+                <option>标准</option>
+                <option>加急</option>
+                <option>最高</option>
+              </select>
+            </label>
+            <label class="field field--full">
+              <span>备注</span>
+              <textarea name="note" rows="3" placeholder="可选"></textarea>
+            </label>
+            <div class="form-actions field--full">
+              <button class="btn" type="submit">发布物流任务 <span>→</span></button>
+              <p class="form-error" id="logistics-error" aria-live="polite"></p>
+            </div>
+          </form>
+          <section class="task-result" id="task-result" hidden>
+            <div class="task-result__check">✓</div>
+            <p class="kicker">TASK ACCEPTED</p>
+            <h2>任务已进入投射队列</h2>
+            <p class="task-result__id">任务编号 <strong id="task-id"></strong></p>
+            <p class="task-result__note">LOCAL SIMULATION / 数据仅保存在本机</p>
+            <button class="btn" type="button" id="task-again">再发一单</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="view view--page" data-view="products" id="view-products" aria-labelledby="products-title" aria-hidden="true" inert>
+        <div class="page">
+          <header class="page__head">
+            <button class="back" type="button" data-view-link="home">← 返回总览</button>
+            <p class="kicker">04 / PRODUCTS</p>
+            <h1 id="products-title">产品目录</h1>
+            <p class="page__intro">外勤作业装备、投射系统、医疗设备、勘探装备、基建解决方案与军械目录。选择产品后展开详情，查看型号、参数、适用范围与使用限制。</p>
+          </header>
+          <nav class="product-index" id="product-index" aria-label="产品目录索引">
+            <button class="product-index__item is-active" type="button" data-product-cat="field">
+              <span class="product-index__no">01 / FIELD</span>
+              <strong>外勤作业装备</strong>
+              <small>现场作业与运输工具</small>
+            </button>
+            <button class="product-index__item" type="button" data-product-cat="projection">
+              <span class="product-index__no">02 / POD</span>
+              <strong>投射系统</strong>
+              <small>POD-01 / POD-C02</small>
+            </button>
+            <button class="product-index__item" type="button" data-product-cat="medical">
+              <span class="product-index__no">03 / MED</span>
+              <strong>医疗设备</strong>
+              <small>MED-01 / MED-02</small>
+            </button>
+            <button class="product-index__item" type="button" data-product-cat="survey">
+              <span class="product-index__no">04 / SURVEY</span>
+              <strong>勘探装备</strong>
+              <small>测绘、采样与环境读数</small>
+            </button>
+            <button class="product-index__item" type="button" data-product-cat="infra">
+              <span class="product-index__no">05 / INFRA</span>
+              <strong>基建解决方案</strong>
+              <small>节点、舱体与能源设施</small>
+            </button>
+            <button class="product-index__item" type="button" data-product-cat="armament">
+              <span class="product-index__no">06 / DEFENSE</span>
+              <strong>军械与防护</strong>
+              <small>公开合作装备目录</small>
+            </button>
+          </nav>
+          <div class="filters" id="product-tabs" role="tablist" aria-label="产品分类">
+            <button class="filter is-active" type="button" data-product-cat="field" role="tab" aria-selected="true">外勤作业装备</button>
+            <button class="filter" type="button" data-product-cat="projection" role="tab" aria-selected="false">投射系统</button>
+            <button class="filter" type="button" data-product-cat="medical" role="tab" aria-selected="false">医疗设备</button>
+            <button class="filter" type="button" data-product-cat="survey" role="tab" aria-selected="false">勘探装备</button>
+            <button class="filter" type="button" data-product-cat="infra" role="tab" aria-selected="false">基建解决方案</button>
+            <button class="filter" type="button" data-product-cat="armament" role="tab" aria-selected="false">军械与防护</button>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="view view--page" data-view="recruitment" id="view-recruitment" aria-labelledby="recruitment-title" aria-hidden="true" inert>
+        <div class="page">
+          <header class="page__head">
+            <button class="back" type="button" data-view-link="home">← 返回总览</button>
+            <p class="kicker">CAREERS</p>
+            <h1 id="recruitment-title">招聘专区</h1>
+            <p class="page__intro">加入下一次投射。当前岗位为演示占位，申请不会真实提交。</p>
+          </header>
+          <div class="job-list" id="job-list"></div>
+        </div>
+      </section>
+
+      <section class="view view--internal" data-view="internal" id="view-internal" aria-labelledby="internal-title" aria-hidden="true" inert>
+        <div class="internal">
+          <header class="internal__head">
+            <div>
+              <p class="kicker">EMPLOYEE CONSOLE</p>
+              <h1 id="internal-title">内部系统</h1>
+            </div>
+            <p class="internal__id">FAX-EMP-2083-017 <span>已认证</span></p>
+          </header>
+          <div class="internal-grid">
+            <section class="internal-panel">
+              <header><span>01 / TASKS</span><h2>任务看板</h2></header>
+              <ul>
+                <li><span>投射任务 FAX-2083-041</span><em>进行中</em></li>
+                <li><span>外环殖民地补给</span><em>待确认</em></li>
+                <li><span>A-07 航线校验</span><em>已完成</em></li>
+              </ul>
+            </section>
+            <section class="internal-panel">
+              <header><span>02 / DISPATCH</span><h2>物流调度</h2></header>
+              <ul>
+                <li><span>阵列 03 / 负载 62%</span><em>稳定</em></li>
+                <li><span>阵列 07 / 维护窗口</span><em>待处理</em></li>
+                <li><span>接收锚点 M-03</span><em>在线</em></li>
+              </ul>
+            </section>
+            <section class="internal-panel">
+              <header><span>03 / ASSETS</span><h2>资产</h2></header>
+              <ul>
+                <li><span>外勤作业平台 F-01</span><em>12</em></li>
+                <li><span>勘探装备 EP-7</span><em>04</em></li>
+                <li><span>模块化殖民舱</span><em>28</em></li>
+              </ul>
+            </section>
+            <section class="internal-panel">
+              <header><span>04 / COMMS</span><h2>通讯</h2></header>
+              <ul>
+                <li><span>内部广播 / 安全规范</span><em>未读</em></li>
+                <li><span>调度组 / 夜班交接</span><em>已读</em></li>
+                <li><span>系统 / 例行校验</span><em>已读</em></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="compliance" id="compliance">
+      <div class="compliance__codes">
+        <span>公司编号 <strong>FAX-INT-0001</strong></span>
+        <span>运营许可号 <strong>FAX-OP-2083-017</strong></span>
+        <span>星际物流资质 <strong>IL-Q-009</strong></span>
+      </div>
+      <div class="compliance__right">NON-EMPLOYEE ACCESS · © 2083 FAX</div>
+    </footer>
+
+    <footer class="employee-bar" id="employee-bar" hidden>
+      <div class="employee-bar__state"><span class="live-dot" aria-hidden="true"></span> EMPLOYEE SESSION / 已认证</div>
+      <div class="employee-bar__id">ID / FAX-EMP-2083-017</div>
+      <button class="employee-bar__exit" type="button" data-action="logout">退出系统</button>
+    </footer>
+  </div>
+
+  <dialog class="modal" id="employee-modal" aria-labelledby="employee-title">
+    <form class="modal__body" id="employee-form">
+      <div class="modal__head">
+        <p class="kicker">SECONDARY AUTH</p>
+        <button class="modal__close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+      <h2 id="employee-title">员工入口</h2>
+      <p class="modal__intro">二次安全校验 · 仅限内部员工访问</p>
+      <label class="field field--modal">
+        <span>访问密钥</span>
+        <input type="password" id="employee-password" name="password" autocomplete="off" required placeholder="输入访问密钥">
+      </label>
+      <p class="form-error" id="employee-error" aria-live="polite"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-close>取消</button>
+        <button class="btn" type="submit">验证并进入 <span>→</span></button>
+      </div>
+      <p class="modal__hint">DEMO KEY / 12345</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="detail-modal" aria-labelledby="detail-title">
+    <div class="modal__body">
+      <div class="modal__head">
+        <p class="kicker" id="detail-kicker">DETAIL</p>
+        <button class="modal__close" type="button" data-close aria-label="关闭">×</button>
+      </div>
+      <h2 id="detail-title">详情</h2>
+      <div class="detail-body" id="detail-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      #entry { display: none; }
+      .app[hidden] { display: block !important; }
+    </style>
+  </noscript>
+  <script src="fax.js" defer></script>
+</body>
+</html>

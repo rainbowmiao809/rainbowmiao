@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080c">
+  <title>FAX 员工门户 · 734 号综合体</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="employee.css">
+</head>
+<body class="is-locked">
+  <div class="emp-bg" aria-hidden="true">
+    <div class="emp-bg__mark">734</div>
+    <svg class="emp-bg__contours" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(85, 145, 200, .18)" stroke-width="1">
+        <path d="M-120 760C80 640 200 690 310 540S520 300 720 330 1020 560 1180 430 1400 220 1710 250"/>
+        <path d="M-130 805C70 700 240 740 360 590S560 355 745 380 1030 610 1210 480 1450 290 1710 315"/>
+        <path d="M-150 855C50 760 210 800 380 650S600 410 780 435 1060 660 1240 535 1490 355 1720 380"/>
+        <path d="M-170 905C30 820 250 860 410 730S640 470 820 500 1090 715 1270 590 1520 420 1740 450"/>
+        <path d="M120 1010C240 860 310 760 470 700S700 610 760 430 880 100 1020 -60"/>
+        <path d="M170 1010C280 880 355 790 500 730S740 640 800 465 920 130 1060 -40"/>
+        <path d="M250 1010C350 900 420 820 550 765S770 675 835 520 950 210 1090 20"/>
+        <path d="M1050 -100C930 70 890 230 860 380S790 610 680 700 470 820 390 1010"/>
+        <path d="M1100 -100C980 80 940 250 915 400S845 625 730 720 510 840 430 1010"/>
+        <path d="M1160 -100C1040 100 1000 280 975 430S900 655 790 750 560 870 480 1010"/>
+        <path d="M1430 1010C1320 880 1280 760 1260 600S1240 240 1180 40"/>
+      </g>
+      <g fill="none" stroke="rgba(45, 125, 255, .25)" stroke-width="1" stroke-dasharray="3 8">
+        <path d="M820 0V1000"/>
+        <path d="M1180 0V1000"/>
+        <path d="M0 610H1600"/>
+      </g>
+      <g fill="rgba(45, 125, 255, .35)">
+        <circle cx="820" cy="430" r="3"/>
+        <circle cx="1180" cy="610" r="3"/>
+        <circle cx="760" cy="700" r="2"/>
+      </g>
+    </svg>
+    <div class="emp-bg__glow"></div>
+    <div class="emp-bg__scan"></div>
+    <div class="emp-bg__noise"></div>
+  </div>
+
+  <section class="emp-login" id="emp-login" aria-labelledby="login-title">
+    <div class="emp-login__panel">
+      <div class="emp-login__brand">
+        <span class="emp-login__mark">FAX</span>
+        <span>星际科技物流</span>
+      </div>
+      <p class="kicker">EMPLOYEE PORTAL / 734</p>
+      <h1 id="login-title">访客通行证</h1>
+      <p class="emp-login__intro">734 号综合体员工门户。当前为访客访问，本门户不提供个人排班与内部档案。</p>
+      <form class="emp-login__form" id="emp-login-form">
+        <label class="field">
+          <span>通行密钥</span>
+          <input id="emp-key" type="password" autocomplete="off" placeholder="输入访客通行密钥" required>
+        </label>
+        <p class="form-error" id="emp-login-error" aria-live="polite"></p>
+        <button class="btn btn--solid" type="submit">进入门户 <span>→</span></button>
+      </form>
+      <p class="emp-login__hint">DEMO KEY / 12345</p>
+      <a class="emp-login__back" href="../">← 返回公开站</a>
+    </div>
+    <div class="emp-login__side" aria-hidden="true">
+      <span>734 / B-SITE</span>
+      <span>EMPLOYEE ACCESS</span>
+      <span>2083.09.14</span>
+    </div>
+  </section>
+
+  <div class="emp-app" id="emp-app" hidden>
+    <header class="emp-topbar">
+      <a class="emp-brand" href="../" aria-label="FAX 公开站">
+        <span class="emp-brand__mark">FAX</span>
+        <span class="emp-brand__sep" aria-hidden="true"></span>
+        <span class="emp-brand__name">星际科技物流</span>
+      </a>
+      <div class="emp-site">
+        <span>EMPLOYEE PORTAL</span>
+        <strong>734 号综合体</strong>
+      </div>
+      <div class="emp-actions">
+        <button class="emp-command-btn" id="command-toggle" type="button">COMMAND <kbd>Ctrl K</kbd></button>
+        <a class="emp-public" href="../">PUBLIC SITE</a>
+        <div class="emp-user" title="访客身份 / 未绑定员工">
+          <span class="emp-user__avatar" aria-hidden="true">访</span>
+          <span class="emp-user__copy"><strong>访客</strong><small>GUEST</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="emp-main">
+      <section class="emp-hero" aria-labelledby="emp-title">
+        <div class="emp-hero__top">
+          <p class="kicker">EMPLOYEE PORTAL / 734</p>
+          <p class="emp-online"><span class="live-dot" aria-hidden="true"></span> SITE ONLINE / 734</p>
+        </div>
+        <h1 id="emp-title">把每一段距离，<br>变成可计算的航线。</h1>
+        <p class="emp-hero__sub">734 号综合体 · 员工荣誉与当班工作台</p>
+        <div class="emp-env" aria-label="站点环境">
+          <div><span>LOCAL DAY</span><strong>38H</strong></div>
+          <div><span>TIDE WINDOW</span><strong>02:40–04:10</strong></div>
+          <div><span>EXT. PRESSURE</span><strong>0.74 ATM</strong></div>
+          <div><span>HABITAT O2</span><strong>21.0%</strong></div>
+        </div>
+        <p class="emp-hero__stamp">FAX / INTERNAL USE ONLY</p>
+        <p class="emp-hero__code">BS-734 / 2083.09.14 / SHIFT A</p>
+      </section>
+
+      <nav class="emp-index" id="employee-index" aria-label="员工门户索引">
+        <button class="emp-index__item" type="button" data-index-target="awards">
+          <span class="emp-index__no">01 / HONORS</span>
+          <strong>优秀员工表彰</strong>
+          <small>季度荣誉与班组记录</small>
+        </button>
+        <button class="emp-index__item" type="button" data-index-target="work-system">
+          <span class="emp-index__no">02 / HR STANDARD</span>
+          <strong>标准化工作体系</strong>
+          <small>岗位、作息、福利与日常管理</small>
+        </button>
+        <button class="emp-index__item" type="button" data-index-target="schedule">
+          <span class="emp-index__no">03 / DAILY SHEET</span>
+          <strong>每日工作表</strong>
+          <small>当班任务与交接记录</small>
+        </button>
+        <button class="emp-index__item" type="button" data-index-target="armory">
+          <span class="emp-index__no">04 / ARMORY</span>
+          <strong>装备资料库</strong>
+          <small>受权限控制的型号与图纸</small>
+        </button>
+      </nav>
+
+      <section class="emp-section" id="awards" aria-labelledby="awards-title">
+        <header class="emp-section__head">
+          <div>
+            <p class="kicker">HONORS / 2083 Q3</p>
+            <h2 id="awards-title">优秀员工颁奖</h2>
+          </div>
+            <p class="emp-section__intro">本季度，734 号综合体共有 6 项个人与班组荣誉。他们的名字留在综合体的当班记录里。</p>
+        </header>
+        <div class="awards-grid">
+          <article class="award award--featured">
+            <div class="award__top">
+              <span class="award__no">01</span>
+              <span class="award__tag">QUARTERLY / 季度优秀员工</span>
+            </div>
+            <div class="award__body">
+              <h3>林岚</h3>
+              <p class="award__role">调度组 / LOGISTICS</p>
+              <p class="award__quote">“把每一次投射窗口压到最短。”</p>
+              <p class="award__note">在 14 次夜间潮汐窗口中保持零延误，重排 3 条外环补给航线。</p>
+            </div>
+            <span class="award__seal" aria-hidden="true">HONORS</span>
+          </article>
+          <article class="award">
+            <div class="award__top">
+              <span class="award__no">02</span>
+              <span class="award__tag">SAFETY / 安全标兵</span>
+            </div>
+            <div class="award__body">
+              <h3>周叙</h3>
+              <p class="award__role">维保组 / MAINTENANCE</p>
+              <p class="award__quote">“在潮汐窗口前完成阵列复检。”</p>
+              <p class="award__note">连续 180 天无事故，提前发现 2 处密封面磨损。</p>
+            </div>
+          </article>
+          <article class="award">
+            <div class="award__top">
+              <span class="award__no">03</span>
+              <span class="award__tag">TEAM / 团队协作奖</span>
+            </div>
+            <div class="award__body">
+              <h3>A-17 班组</h3>
+              <p class="award__role">外环保障 / FIELD SUPPORT</p>
+              <p class="award__quote">“把每一次交接，做成下一次抵达的起点。”</p>
+              <p class="award__note">在 734 号综合体外围完成 9 次跨区补给接力。</p>
+            </div>
+          </article>
+          <article class="award">
+            <div class="award__top">
+              <span class="award__no">04</span>
+              <span class="award__tag">RELIABILITY / 设备可靠性奖</span>
+            </div>
+            <div class="award__body">
+              <h3>陈朔</h3>
+              <p class="award__role">维保组 / MAINTENANCE</p>
+              <p class="award__quote">“让每一次开机，都值得信任。”</p>
+              <p class="award__note">完成 42 次预防性检修，补全 734 号综合体的设备交接记录，季度故障响应保持在标准时限内。</p>
+            </div>
+          </article>
+          <article class="award">
+            <div class="award__top">
+              <span class="award__no">05</span>
+              <span class="award__tag">SERVICE / 客户协作奖</span>
+            </div>
+            <div class="award__body">
+              <h3>许澄</h3>
+              <p class="award__role">客户组 / CLIENT OPERATIONS</p>
+              <p class="award__quote">“把需求听清楚，再把路线交出去。”</p>
+              <p class="award__note">完成 28 项企业级物流方案复核，协助客户在紧急窗口内完成货物分类与节点确认。</p>
+            </div>
+          </article>
+          <article class="award">
+            <div class="award__top">
+              <span class="award__no">06</span>
+              <span class="award__tag">PROGRESS / 新人进步奖</span>
+            </div>
+            <div class="award__body">
+              <h3>沈禾</h3>
+              <p class="award__role">运营组 / OPERATIONS</p>
+              <p class="award__quote">“先把每一步做稳，再把速度提上来。”</p>
+              <p class="award__note">完成岗前训练与独立值班认证，连续 60 个工作日按标准完成货物核验和交接。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="emp-section emp-section--system" id="work-system" aria-labelledby="work-system-title">
+        <header class="emp-section__head">
+          <div>
+            <p class="kicker">HR STANDARD / 2083 Q3</p>
+            <h2 id="work-system-title">标准化工作体系</h2>
+          </div>
+          <p class="emp-section__intro">人力资源部发布 · 民用物流事业部 · 员工门户公开版</p>
+        </header>
+        <div class="system-shell">
+          <nav class="system-tabs" id="system-tabs" aria-label="标准化工作体系章节">
+            <button class="system-tab is-active" type="button" data-system-panel="overview" role="tab" aria-selected="true">01 / 架构总览</button>
+            <button class="system-tab" type="button" data-system-panel="roles" role="tab" aria-selected="false">02 / 岗位与职级</button>
+            <button class="system-tab" type="button" data-system-panel="schedule" role="tab" aria-selected="false">03 / 作息与休假</button>
+            <button class="system-tab" type="button" data-system-panel="benefits" role="tab" aria-selected="false">04 / 薪酬与福利</button>
+            <button class="system-tab" type="button" data-system-panel="management" role="tab" aria-selected="false">05 / 日常管理</button>
+          </nav>
+          <div class="system-panels">
+            <article class="system-panel is-active" data-system-content="overview">
+              <p class="system-index">FAX-HR-001 / DIVISION OVERVIEW</p>
+              <h3>一、事业部架构总览</h3>
+              <p>FAX集团业务覆盖全星球主要城市，实行双事业部独立运营机制，两大板块物理隔离、人员互不流通，业务体系、管理规则、保密等级完全独立。集团依托电磁投射核心技术的成本优势、行业顶尖的薪酬待遇、商业层面的多维挤压，长期占据全球物流市场的重要份额。</p>
+              <h3>二、民用物流事业部（纯物流板块）</h3>
+              <p>覆盖城际大宗货物运输、地面节点补给投送、商业航天配套物流、企业级仓储配送等民用/商用场景，是集团营收的基础盘，也是对外品牌形象的核心载体。</p>
+              <div class="system-callout"><strong>PUBLIC SCOPE / 员工门户公开范围</strong><span>本页仅呈现民用物流事业部的招聘、岗位、休假、福利与日常管理制度。</span></div>
+            </article>
+            <article class="system-panel" data-system-content="roles" hidden>
+              <p class="system-index">FAX-HR-002 / ROLE &amp; GRADE</p>
+              <h3>三、岗位与职级体系</h3>
+              <p>实行「专员→主管→经理→区域总监」四级晋升通道，各序列岗位如下：</p>
+              <div class="system-table-wrap">
+                <table class="system-table">
+                  <thead><tr><th>岗位序列</th><th>细分岗位</th><th>核心职责</th></tr></thead>
+                  <tbody>
+                    <tr><td>运营操作岗</td><td>仓储管理员、调度专员、配送专员、设备巡检员、投送操作员</td><td>负责货物仓储、运输调度、投射设备日常操作、站点日常运转</td></tr>
+                    <tr><td>技术运维岗</td><td>初级技术员、中级工程师、高级工程师（电磁设备 / 系统运维 / 基建方向）</td><td>负责投射设备、信息系统、场站设施的日常检修与故障处置</td></tr>
+                    <tr><td>市场商务岗</td><td>销售专员、客户对接专员、方案策划岗</td><td>负责客户开发、订单对接、物流方案定制、售后跟进</td></tr>
+                    <tr><td>职能后勤岗</td><td>行政、人事、财务、厨师、保洁、安保</td><td>负责基地日常行政、后勤保障、人员管理、安全防护</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>面向全社会公开招聘，岗位要求与主流物流企业一致，仅需常规背景调查与资质核验。入职签署标准劳动合同与基础保密协议（仅保护商业机密），无额外严苛限制。新员工统一进行1-2周岗前培训，内容包括企业文化、电磁投射物流操作规范、安全守则等。</p>
+            </article>
+            <article class="system-panel" data-system-content="schedule" hidden>
+              <p class="system-index">FAX-HR-003 / WORK &amp; LEAVE</p>
+              <h3>四、作息与休假</h3>
+              <p>参照行业通用标准执行，保障员工休息权益：</p>
+              <ul>
+                <li>职能、技术、市场岗：实行标准5天8小时工作制，周六周日双休，法定节假日正常休假；享有5-15天带薪年假（按工龄递增），以及婚假、产假、病假等全部法定假期。</li>
+                <li>一线运营、操作岗：因物流业务全年不间断，实行四班三运转/做六休一轮班制，加班按劳动法支付1.5倍/2倍/3倍薪资；寒暑假、电商大促等旺季按需加班，额外发放旺季补贴，淡季统一安排调休补假。</li>
+              </ul>
+              <div class="system-callout"><strong>SHIFT NOTE / 轮班说明</strong><span>排班由站点调度组提前发布，调休和旺季补贴随当期工作记录一并归档。</span></div>
+            </article>
+            <article class="system-panel" data-system-content="benefits" hidden>
+              <p class="system-index">FAX-HR-004 / COMPENSATION &amp; BENEFITS</p>
+              <h3>五、薪酬与食宿福利</h3>
+              <p>薪资水平略高于行业平均，福利体系完善：</p>
+              <ul>
+                <li>基层操作岗月薪为当地社会平均工资的1.1-1.3倍，技术岗、管理岗按职级递增，年终发放1-3个月薪资的年终奖。</li>
+                <li>全额缴纳五险一金，额外享有高温补贴、差旅补贴、节日福利、年度免费体检。</li>
+                <li>食宿：员工食堂提供平价三餐，口味丰富；外地员工可申请员工宿舍，基层员工4-6人间，主管级配单人间，经理及以上配独立公寓，所有宿舍配套独立卫浴与公共活动区。</li>
+              </ul>
+              <h3>薪酬参考 / LOCAL MARKET ESTIMATE</h3>
+              <p class="system-note">以下为公开招聘页面使用的月薪参考值，单位为标准信用点；不同城市、工龄、技能认证和绩效等级会产生浮动。</p>
+              <div class="system-table-wrap">
+                <table class="system-table system-table--pay">
+                  <thead><tr><th>岗位</th><th>参考月薪</th><th>补充说明</th></tr></thead>
+                  <tbody>
+                    <tr><td>保洁 / 厨师 / 基础后勤</td><td>5,800–8,800</td><td>食宿申请、节日福利、年度体检</td></tr>
+                    <tr><td>仓储 / 配送 / 调度专员</td><td>6,800–10,500</td><td>轮班补贴、旺季补贴、加班倍率</td></tr>
+                    <tr><td>设备巡检员 / 投送操作员</td><td>8,500–12,000</td><td>岗位认证、夜班和现场补贴</td></tr>
+                    <tr><td>初级技术员</td><td>10,000–13,500</td><td>技术认证、故障响应补贴</td></tr>
+                    <tr><td>中级工程师 / 财务专员</td><td>14,000–19,000</td><td>按专业方向和项目绩效浮动</td></tr>
+                    <tr><td>高级工程师 / 部门经理</td><td>20,000–30,000</td><td>项目奖金、管理责任津贴</td></tr>
+                    <tr><td>区域总监</td><td>32,000–46,000</td><td>年度绩效和区域经营奖金另计</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="system-panel" data-system-content="management" hidden>
+              <p class="system-index">FAX-HR-005 / DAILY MANAGEMENT</p>
+              <h3>六、日常管理</h3>
+              <ul>
+                <li>晋升以业绩、工龄、能力为核心考核标准，通道透明，优秀员工可快速晋升。</li>
+                <li>日常管理参照大型物流企业通用规范，以绩效为核心导向，轻度违规以批评教育、扣罚绩效为主，严重违规按劳动合同解除聘用。</li>
+              </ul>
+              <div class="system-callout"><strong>HR RECORD / 人力资源部记录</strong><span>本事业部员工的工作内容限于民用物流、设备运维、客户服务和基地日常保障。</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="emp-section" id="schedule" aria-labelledby="schedule-title">
+        <header class="emp-section__head">
+          <div>
+            <p class="kicker">DAILY SHEET / 2083.09.14</p>
+            <h2 id="schedule-title">每日工作表</h2>
+          </div>
+          <p class="emp-section__intro">访客视图 · 当前未分配工作站</p>
+        </header>
+        <div class="schedule-shell">
+          <div class="schedule-table" role="table" aria-label="每日工作表">
+            <div class="schedule-row schedule-row--head" role="row">
+              <span role="columnheader">TIME</span>
+              <span role="columnheader">班次</span>
+              <span role="columnheader">区域</span>
+              <span role="columnheader">任务</span>
+              <span role="columnheader">状态</span>
+            </div>
+            <div class="schedule-empty">
+              <span class="schedule-empty__mark" aria-hidden="true">—</span>
+              <strong>当前没有排班记录</strong>
+              <p>访客身份未绑定员工编号，未分配工作站。</p>
+              <small>GUEST VIEW / NO ASSIGNED SHIFT</small>
+            </div>
+          </div>
+          <aside class="schedule-side">
+            <p class="module-no">GUEST / 访客</p>
+            <p>你正在以访客身份查看 734 号综合体员工门户。个人排班、站点任务和内部档案不会显示在当前会话中。</p>
+            <p class="schedule-side__note">如需绑定员工身份，请联系站点调度组。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="emp-footer">
+      <span>FAX EMPLOYEE PORTAL / 734</span>
+      <span>SESSION / GUEST · LOCAL 38H</span>
+      <span>COMMAND / CTRL K</span>
+    </footer>
+  </div>
+
+  <section class="armory" id="armory" hidden aria-labelledby="armory-title">
+    <div class="armory__shell">
+      <header class="armory__head">
+        <div>
+          <p class="kicker">ARMORY / 734</p>
+          <h2 id="armory-title">装备资料库</h2>
+        </div>
+        <button class="armory__close" id="armory-close" type="button" aria-label="关闭装备资料库">×</button>
+      </header>
+      <div class="armory__layout">
+        <nav class="armory__tabs" id="armory-tabs" aria-label="装备列表"></nav>
+        <div class="armory__main">
+          <div class="armory__visual" id="armory-visual"></div>
+          <article class="armory__doc">
+            <p class="armory__code" id="armory-code"></p>
+            <h3 id="armory-name"></h3>
+            <p class="armory__summary" id="armory-summary"></p>
+            <div class="armory__content" id="armory-content"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="command-layer" id="command-layer" hidden>
+    <div class="command-box" id="command-box">
+      <div class="command-ui" id="command-ui">
+        <header class="command-head">
+          <div>
+            <p class="kicker">COMMAND / 734</p>
+            <h2>命令面板</h2>
+          </div>
+          <button class="command-close" id="command-close" type="button" aria-label="关闭命令面板">×</button>
+        </header>
+        <div class="command-log" id="command-log">
+          <p>FAX://734 COMMAND SHELL / GUEST SESSION</p>
+          <p>输入 HELP 查看可用指令。</p>
+        </div>
+        <form class="command-form" id="command-form">
+          <span>FAX://734 &gt;</span>
+          <input id="command-input" type="text" autocomplete="off" spellcheck="false" aria-label="输入命令">
+        </form>
+        <div class="command-hints" id="command-hints">
+          <span>AWARDS</span><span>SYSTEM</span><span>SCHEDULE</span><span>ARMORY</span><span>CLEARANCE</span><span>WHOAMI</span><span>HELP</span><span>PUBLIC</span>
+        </div>
+        <div class="command-password" id="command-password" hidden>
+          <p>RESTRICTED COMMAND / 二次校验</p>
+          <form id="password-form">
+            <input id="password-input" type="password" autocomplete="off" placeholder="输入官员许可密钥" aria-label="官员许可密钥">
+            <button class="btn" type="submit">确认</button>
+          </form>
+          <p class="form-error" id="password-error" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section class="warning" id="warning" hidden aria-labelledby="warning-title">
+        <div class="warning__hazard warning__hazard--top" aria-hidden="true"></div>
+        <div class="warning__hazard warning__hazard--bottom" aria-hidden="true"></div>
+        <div class="warning__inner">
+          <div class="warning__alert" aria-hidden="true">
+            <svg class="warning__icon" viewBox="0 0 64 64">
+              <path d="M32 5L60 57H4L32 5Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M32 22V39" stroke="currentColor" stroke-width="5"/>
+              <circle cx="32" cy="48" r="2.5" fill="currentColor"/>
+            </svg>
+            <span>WARNING / 未授权访问</span>
+          </div>
+          <p class="warning__kicker">FINAL WARNING / 访客身份</p>
+          <h2 id="warning-title">禁止继续。</h2>
+          <p>检测到访客身份。你尚未获得进入 FAX 内部档案的官员许可。</p>
+          <p>继续进入将被视为对 FAX 内部档案的主动侵入，并触发内部审计。FAX 不会为你的安全负责。</p>
+          <p class="warning__threat">立即返回员工网站。这是最后一次警告。</p>
+          <div class="warning__actions">
+            <button class="btn" id="warning-return" type="button">返回员工网站</button>
+          </div>
+          <p class="warning__hint">再次输入 CLEARANCE 承担后果并进入官员网站</p>
+          <p class="form-error warning__error" id="warning-error" aria-live="polite"></p>
+          <form class="warning__form" id="warning-form">
+            <span>FAX://WARNING &gt;</span>
+            <input id="warning-input" type="text" autocomplete="off" spellcheck="false" aria-label="输入官员网站指令">
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="armory-data.js" defer></script>
+  <script src="employee.js" defer></script>
+</body>
+</html>
