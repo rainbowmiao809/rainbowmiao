@@ -90,9 +90,9 @@
   .cta:hover { border-color: #ffc65c; background: rgba(255,198,92,.08); }
   .cta:focus-visible { outline: 1px solid #6aa7ff; outline-offset: 4px; }
   .cta span { color: #ffc65c; }
-  .cta--mail { border-color: transparent; padding-left: 0; padding-right: 0; color: #c9c5cf;
+  .cta--contact { border-color: transparent; padding-left: 0; padding-right: 0; color: #c9c5cf;
     border-bottom: 1px solid rgba(255,255,255,.22); border-radius: 0; }
-  .cta--mail:hover { background: none; border-bottom-color: #ffd9e6; color: #ffd9e6; }
+  .cta--contact:hover { background: none; border-bottom-color: #ffd9e6; color: #ffd9e6; }
   .hero__meta { margin-top: clamp(28px, 5vh, 56px); display: flex; gap: 22px; flex-wrap: wrap;
     font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #8f8b9a; }
   .hero__meta b { color: #ddd9e2; font-weight: 500; }
@@ -138,15 +138,18 @@
   .like p { margin: 0; font-size: 14px; line-height: 1.8; color: #cdc9d3; }
 
   /* 联系 */
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #contact { scroll-margin-top: 28px; }
+  .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px; margin: 0 0 24px; }
+  .contact > div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .contact dt { color: var(--ink); font-size: 16px; font-weight: 600; }
+  .contact dd { margin: 8px 0 0; color: #cdc9d3; font-size: 14px; line-height: 1.8; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px);
     background: rgba(255,255,255,.02); }
-  .card b { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-    text-transform: uppercase; color: #8f8b9a; margin-bottom: 12px; }
-  .card a { color: var(--ink); text-decoration: none; font-size: clamp(16px, 2vw, 21px);
-    font-family: var(--serif); word-break: break-all; }
+  .card a { color: var(--ink); font-size: clamp(16px, 2vw, 21px); font-family: var(--serif);
+    overflow-wrap: anywhere; text-underline-offset: .25em; }
   .card a:hover { color: #ffd9e6; }
-  .card p { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+  .card p { margin: 0 0 12px; font-size: 14px; line-height: 1.8; color: #cdc9d3; }
 
   footer { border-top: 1px solid var(--line); margin-top: clamp(40px, 7vh, 80px);
     padding: 22px 0 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -199,10 +202,10 @@
           <span>rainbow</span>
           <span><em>miao</em></span>
         </h1>
-        <p class="lede">做能被点开、能走动、也值得被记住的东西。喜欢干净的结构，和一点点意外的颜色。</p>
+        <p class="lede">我做交互网页、界面设计和 Unity 游戏原型。可以一起把一个点子做成能点开、能试玩、能展示的作品。</p>
         <div class="hero__actions">
           <a class="cta" href="abyss/index.html" data-page="abyss">进入 黯灭辉煌 <span aria-hidden="true">↗</span></a>
-          <a class="cta cta--mail" href="mailto:3815337361@qq.com">3815337361@qq.com</a>
+          <a class="cta cta--contact" href="#contact">聊聊合作 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero__meta">
           <span>地点 <b>探月学校 · 高一</b></span>
@@ -234,15 +237,25 @@
       <section class="sec reveal" id="contact">
         <div class="sec__head">
           <span class="sec__no">02 / CONTACT</span>
-          <h2 class="sec__title">找我</h2>
-          <p class="sec__note">合作、提问、或者只是想说句话都可以。</p>
+          <h2 class="sec__title">合作与联系</h2>
         </div>
-        <div class="contact">
-          <div class="card">
-            <b>PERSONAL</b>
-            <a href="mailto:3815337361@qq.com">3815337361@qq.com</a>
-            <p>个人邮箱，写清楚来意我会回。</p>
+        <dl class="contact">
+          <div>
+            <dt>交互网页与界面</dt>
+            <dd>一起做作品集、项目展示页或互动专题，从整理内容、设计界面到前端实现。</dd>
           </div>
+          <div>
+            <dt>Unity 游戏原型</dt>
+            <dd>把玩法做成可试玩的小样，一起试交互、菜单和关卡流程。</dd>
+          </div>
+          <div>
+            <dt>科幻创作与联动</dt>
+            <dd>一起梳理世界观、写故事或做设定展示。也欢迎围绕《黯灭辉煌》的采访、分享和联动邀请。</dd>
+          </div>
+        </dl>
+        <div class="card">
+          <p>有合作想法，可以来信说说你在做什么、希望我参与哪一部分，以及大概的时间安排。交流和试玩反馈也欢迎。</p>
+          <a href="mailto:3815337361@qq.com">3815337361@qq.com</a>
         </div>
       </section>
 
