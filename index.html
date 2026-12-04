@@ -1,333 +1,233 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>rainbow miao — portfolio</title>
-<meta name="description" content="rainbow miao 的个人主页：独立开发、交互与视觉，以及同时间线科幻世界观《黯灭辉煌》。" />
-<style>
-  :root {
-    --bg: #0a0a0f;
-    --ink: #f5f3ef;
-    --muted: #9a97a6;
-    --line: rgba(255, 255, 255, .14);
-    --edge: clamp(20px, 5vw, 64px);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", serif;
-    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body { height: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="rainbow miao 的个人作品集。交互网页、Unity 游戏原型与科幻项目《黯灭辉煌》。">
+  <title>rainbow miao · 个人作品集</title>
+  <link rel="stylesheet" href="assets/portfolio/home.css">
+  <script>
+    (() => {
+      const storageKey = 'rainbowmiao.portfolio.language';
+      const url = new URL(location.href);
+      const isLanguage = (value) => value === 'zh' || value === 'en';
 
-  /* 背景 */
-  .stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .aurora {
-    position: absolute; inset: -25%;
-    background:
-      radial-gradient(38% 32% at 72% 18%, rgba(255, 62, 134, .50), transparent 68%),
-      radial-gradient(34% 30% at 86% 40%, rgba(255, 176, 32, .36), transparent 68%),
-      radial-gradient(36% 32% at 62% 60%, rgba(0, 209, 167, .30), transparent 68%),
-      radial-gradient(32% 28% at 80% 10%, rgba(106, 92, 255, .45), transparent 68%);
-    filter: blur(70px); opacity: .5; animation: drift 22s ease-in-out infinite alternate;
-  }
-  @keyframes drift {
-    from { transform: translate3d(-2%, 1%, 0) scale(1); }
-    to   { transform: translate3d(3%, -2%, 0) scale(1.08); }
-  }
-  .glow {
-    position: absolute; left: 50%; top: 30%; width: 46vmax; height: 46vmax; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,.09), transparent 62%);
-    translate: -50% -50%; mix-blend-mode: screen;
-  }
-  .vignette {
-    position: absolute; inset: 0;
-    background: radial-gradient(120% 90% at 50% 30%, transparent 42%, rgba(5,5,8,.86) 100%);
-  }
+      let savedLanguage;
+      try {
+        savedLanguage = localStorage.getItem(storageKey);
+      } catch {
+        // The language parameter works without browser storage.
+      }
 
-  .page { position: relative; z-index: 1; display: flex; flex-direction: column;
-    min-height: 100svh; padding: clamp(24px, 4vw, 48px) var(--edge) 0; }
+      const requested = url.searchParams.get('lang');
+      let language = isLanguage(requested) ? requested : isLanguage(savedLanguage) ? savedLanguage : 'zh';
+      document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
 
-  header { display: flex; align-items: center; gap: 14px;
-    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-  header .rule { flex: 1; height: 1px; background: var(--line); }
-  header .nav { color: var(--ink); text-decoration: none; padding-bottom: 2px;
-    border-bottom: 1px solid rgba(255,255,255,.28); transition: border-color .3s, color .3s; }
-  header .nav:hover { border-color: #ffc65c; color: #ffd9e6; }
-  header .nav:focus-visible { outline: 1px solid #6aa7ff; outline-offset: 4px; }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4fd1a5;
-    box-shadow: 0 0 0 0 rgba(79,209,165,.6); animation: pulse 2.6s infinite; }
-  @keyframes pulse {
-    70%  { box-shadow: 0 0 0 9px rgba(79,209,165,0); }
-    100% { box-shadow: 0 0 0 0 rgba(79,209,165,0); }
-  }
+      document.addEventListener('DOMContentLoaded', () => {
+        const switcher = document.querySelector('.language');
+        const buttons = switcher.querySelectorAll('button');
+        const description = document.querySelector('meta[name="description"]');
+        const descriptionZh = description.content;
+        const localizedLabels = document.querySelectorAll('[data-label-en]');
 
-  /* 首屏 */
-  main { flex: 1; display: flex; flex-direction: column; }
-  .hero { min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: center;
-    padding-block: clamp(40px, 8vh, 96px); }
-  .bar { width: 64px; height: 3px; border-radius: 3px; margin-bottom: 26px;
-    background: linear-gradient(90deg, #ff5f7e, #ffc65c, #4fd1a5, #6aa7ff); }
-  .eyebrow { margin: 0 0 22px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 0; font-weight: 400; line-height: .86; letter-spacing: -.035em;
-    font-family: var(--serif); font-size: clamp(64px, 13vw, 190px); }
-  h1 span { display: block; }
-  h1 span:last-child { margin-left: clamp(28px, 9vw, 150px); }
-  h1 em { font-style: italic;
-    background: linear-gradient(100deg, #fff 0%, #ffd9e6 38%, #d8f3ff 66%, #fff 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-  .lede { margin: clamp(26px, 4vh, 40px) 0 0; max-width: 32ch;
-    font-size: clamp(14px, 1.5vw, 17px); line-height: 1.85; color: #c9c5cf; }
-  .hero__actions { margin-top: clamp(30px, 5vh, 52px); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .cta { display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    color: var(--ink); font-size: 13px; letter-spacing: .1em;
-    padding: 12px 20px; border: 1px solid rgba(255,255,255,.34); border-radius: 999px;
-    transition: border-color .3s, background .3s, color .3s; }
-  .cta:hover { border-color: #ffc65c; background: rgba(255,198,92,.08); }
-  .cta:focus-visible { outline: 1px solid #6aa7ff; outline-offset: 4px; }
-  .cta span { color: #ffc65c; }
-  .cta--contact { border-color: transparent; padding-left: 0; padding-right: 0; color: #c9c5cf;
-    border-bottom: 1px solid rgba(255,255,255,.22); border-radius: 0; }
-  .cta--contact:hover { background: none; border-bottom-color: #ffd9e6; color: #ffd9e6; }
-  .hero__meta { margin-top: clamp(28px, 5vh, 56px); display: flex; gap: 22px; flex-wrap: wrap;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #8f8b9a; }
-  .hero__meta b { color: #ddd9e2; font-weight: 500; }
+        function applyLanguage() {
+          const english = language === 'en';
+          document.documentElement.lang = english ? 'en' : 'zh-CN';
+          document.title = english ? 'rainbow miao · Portfolio' : 'rainbow miao · 个人作品集';
+          description.content = english
+            ? 'Portfolio of rainbow miao, featuring interactive websites, Unity game prototypes, and the Abyss universe.'
+            : descriptionZh;
 
-  /* 通用分节 */
-  .sec { border-top: 1px solid var(--line); padding: clamp(48px, 9vh, 110px) 0 clamp(40px, 7vh, 90px); }
-  .sec__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(26px, 4vh, 44px); }
-  .sec__no { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: #8f8b9a; }
-  .sec__title { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.02em;
-    font-size: clamp(26px, 4.2vw, 52px); line-height: 1.12; }
-  .sec__note { margin-left: auto; max-width: 30ch; font-size: 12px; line-height: 1.8; color: var(--muted); text-align: right; }
+          for (const element of localizedLabels) {
+            const attribute = element.tagName === 'IMG' ? 'alt' : 'aria-label';
+            element.setAttribute(attribute, english ? element.dataset.labelEn : element.dataset.labelZh);
+          }
+          for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button.value === language));
+          }
+        }
 
-  /* 关于 */
-  .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
-  .about__text p { margin: 0 0 18px; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.9; color: #cdc9d3; max-width: 46ch; }
-  .about__text p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
-  .traits { display: grid; gap: 12px; align-content: start; }
-  .trait { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: rgba(255,255,255,.02); }
-  .trait b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .04em; margin-bottom: 6px; }
-  .trait span { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+        applyLanguage();
+        switcher.hidden = false;
+        switcher.addEventListener('click', (event) => {
+          const button = event.target.closest('button');
+          if (!button || button.value === language) return;
 
-  /* 黯灭辉煌 */
-  .abyss__lead { max-width: 56ch; }
-  .abyss__lead p { margin: 0 0 16px; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.9; color: #cdc9d3; }
-  .abyss__quote { margin: 26px 0 0; padding-left: 18px; border-left: 2px solid rgba(255,198,92,.55);
-    font-family: var(--serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.7; color: #e7e2da; }
-  .works { margin: clamp(30px, 4vh, 46px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .work { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .work__no { font-family: var(--mono); font-size: 11px; color: #8f8b9a; }
-  .work__name { font-size: 15px; }
-  .work__tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
-  .abyss__links { margin-top: 26px; display: flex; gap: 22px; flex-wrap: wrap; }
-  .abyss__links a { color: #ddd9e2; text-decoration: none; font-size: 12px; letter-spacing: .14em;
-    text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.24); padding-bottom: 3px; }
-  .abyss__links a:hover { border-color: #ffc65c; }
-
-  /* 喜好 */
-  .likes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .like { border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; }
-  .like b { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-    text-transform: uppercase; color: #8f8b9a; margin-bottom: 10px; }
-  .like p { margin: 0; font-size: 14px; line-height: 1.8; color: #cdc9d3; }
-
-  /* 联系 */
-  #contact { scroll-margin-top: 28px; }
-  .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px; margin: 0 0 24px; }
-  .contact > div { border-top: 1px solid var(--line); padding-top: 16px; }
-  .contact dt { color: var(--ink); font-size: 16px; font-weight: 600; }
-  .contact dd { margin: 8px 0 0; color: #cdc9d3; font-size: 14px; line-height: 1.8; }
-  .card { border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px);
-    background: rgba(255,255,255,.02); }
-  .card a { color: var(--ink); font-size: clamp(16px, 2vw, 21px); font-family: var(--serif);
-    overflow-wrap: anywhere; text-underline-offset: .25em; }
-  .card a:hover { color: #ffd9e6; }
-  .card p { margin: 0 0 12px; font-size: 14px; line-height: 1.8; color: #cdc9d3; }
-
-  footer { border-top: 1px solid var(--line); margin-top: clamp(40px, 7vh, 80px);
-    padding: 22px 0 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8f8b9a; }
-
-  /* 滚动进场 */
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.on { opacity: 1; transform: none; }
-
-  @media (max-width: 900px) {
-    .about { grid-template-columns: 1fr; }
-    .likes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sec__note { display: none; }
-  }
-  @media (max-width: 720px) {
-    .likes { grid-template-columns: 1fr; }
-    .contact { grid-template-columns: 1fr; }
-    h1 span:last-child { margin-left: 12vw; }
-    .work { grid-template-columns: 44px minmax(0, 1fr); }
-    .work__tag { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .aurora, .dot { animation: none; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-  }
-</style>
+          language = button.value;
+          applyLanguage();
+          url.searchParams.set('lang', language);
+          url.hash = location.hash;
+          history.replaceState(history.state, '', url);
+          try {
+            localStorage.setItem(storageKey, language);
+          } catch {
+            // The URL still carries the active language.
+          }
+        });
+      }, { once: true });
+    })();
+  </script>
 </head>
-<body>
-  <div class="stage" aria-hidden="true">
-    <div class="aurora"></div>
-    <div class="glow" id="glow"></div>
-    <div class="vignette"></div>
-  </div>
+<body id="top">
+  <a class="skip-link" href="#main">
+    <span data-copy="zh">跳到正文</span><span data-copy="en">Skip to content</span>
+  </a>
 
-  <div class="page">
-    <header>
-      <span>Portfolio</span>
-      <span class="rule"></span>
-      <a class="nav" href="abyss/index.html" data-page="abyss">黯灭辉煌 ↗</a>
-      <span class="dot"></span>
-      <span>2026</span>
-    </header>
+  <header class="site-header wrap">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">rm</span>
+      <span>rainbow miao</span>
+    </a>
+    <nav class="primary-nav" aria-label="首页导航" data-label-zh="首页导航" data-label-en="Portfolio navigation">
+      <a href="#abyss"><span data-copy="zh">作品</span><span data-copy="en">Work</span></a>
+      <a href="#about"><span data-copy="zh">关于</span><span data-copy="en">About</span></a>
+      <a href="#contact"><span data-copy="zh">合作</span><span data-copy="en">Contact</span></a>
+    </nav>
+    <div class="language" role="group" aria-label="语言选择" data-label-zh="语言选择" data-label-en="Language" hidden>
+      <button type="button" value="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" value="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <div class="bar" aria-hidden="true"></div>
-        <p class="eyebrow">独立开发者 · 交互与视觉</p>
-        <h1>
-          <span>rainbow</span>
-          <span><em>miao</em></span>
-        </h1>
-        <p class="lede">我做交互网页、界面设计和 Unity 游戏原型。可以一起把一个点子做成能点开、能试玩、能展示的作品。</p>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__intro">
+        <p class="discipline"><span data-copy="zh">独立开发与设计</span><span data-copy="en">Independent developer &amp; designer</span></p>
+        <h1 id="hero-title" lang="en">rainbow <em>miao</em></h1>
+        <p class="lede">
+          <span data-copy="zh">我做交互网页和游戏界面，也在用 Unity 把自己写的科幻世界做成游戏。</span>
+          <span data-copy="en">I make interactive websites, design game interfaces, and build games in Unity set in a sci-fi world I write.</span>
+        </p>
         <div class="hero__actions">
-          <a class="cta" href="abyss/index.html" data-page="abyss">进入 黯灭辉煌 <span aria-hidden="true">↗</span></a>
-          <a class="cta cta--contact" href="#contact">聊聊合作 <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#abyss">
+            <span data-copy="zh">看作品</span><span data-copy="en">See my work</span><span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="#contact">
+            <span data-copy="zh">聊聊合作</span><span data-copy="en">Work with me</span>
+          </a>
         </div>
-        <div class="hero__meta">
-          <span>地点 <b>探月学校 · 高一</b></span>
-          <span>在做 <b>同时间线科幻世界观</b></span>
-          <span>方式 <b>手写代码 + AI 协作</b></span>
-        </div>
-      </section>
+      </div>
 
-      <section class="sec reveal" id="about">
-        <div class="sec__head">
-          <span class="sec__no">01 / ABOUT</span>
-          <h2 class="sec__title">关于我</h2>
-          <p class="sec__note">与其贴标签，不如说清楚我做事的样子。</p>
-        </div>
-        <div class="about">
-          <div class="about__text">
-            <p>我是 rainbow miao，探月学校高一学生。平时把时间花在写代码、做界面和搭一个自己的科幻世界上。</p>
-            <p>做东西的时候比较较真：一个间距不对、一层遮挡反了，会一直改到顺眼为止。好奇心也重，看到没见过的工具就想上手试一遍，哪怕最后只用上其中一小块。</p>
-            <p>现在把 AI 当成协作对象而不是答案机器：出主意、查资料、改代码都一起过一遍，但判断和取舍仍然自己做。</p>
+      <a class="feature" href="abyss/index.html#complex" hreflang="zh-CN">
+        <img src="assets/portfolio/abyss-complex-gameplay.webp" width="1440" height="900" fetchpriority="high"
+             alt="橙色工作服的角色站在地下设施的灰色走廊里"
+             data-label-zh="橙色工作服的角色站在地下设施的灰色走廊里"
+             data-label-en="A character in orange workwear stands in a gray corridor inside the underground complex">
+        <div class="feature__caption">
+          <div>
+            <span class="feature__type"><span data-copy="zh">Unity 实机画面</span><span data-copy="en">Unity gameplay</span></span>
+            <strong><span data-copy="zh">深渊综合体</span><span data-copy="en">Abyss Complex</span></strong>
           </div>
-          <div class="traits">
-            <div class="trait"><b>较真 · 细节控</b><span>会为一个圆角、一处层序反复改，直到它不再刺眼。</span></div>
-            <div class="trait"><b>好奇 · 什么都想试</b><span>新工具先上手再说，试错比观望便宜。</span></div>
-            <div class="trait"><b>用 AI 做事</b><span>把它当同事：提方案、挑毛病，最终决定权在我。</span></div>
-          </div>
+          <span class="feature__arrow" aria-hidden="true">↗</span>
         </div>
-      </section>
+      </a>
+    </section>
 
-      <section class="sec reveal" id="contact">
-        <div class="sec__head">
-          <span class="sec__no">02 / CONTACT</span>
-          <h2 class="sec__title">合作与联系</h2>
-        </div>
-        <dl class="contact">
+    <section class="section layout wrap" id="abyss" aria-labelledby="work-title">
+      <header class="section__intro">
+        <h2 id="work-title"><span data-copy="zh">作品</span><span data-copy="en">Work</span></h2>
+        <p>
+          <span data-copy="zh">我在《黯灭辉煌》的同一条时间线上写小说、做游戏。这里可以从任意一部开始。</span>
+          <span data-copy="en">I write fiction and build games set on the same timeline in the Abyss universe. You can start with any of them.</span>
+        </p>
+        <a class="text-link" href="abyss/index.html" hreflang="zh-CN">
+          <span data-copy="zh">进入「黯灭辉煌」</span><span data-copy="en">Explore the archive in Chinese</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <ul class="work-list">
+        <li>
+          <a class="work" href="abyss/index.html#complex" hreflang="zh-CN">
+            <span class="work__type"><span data-copy="zh">游戏原型</span><span data-copy="en">Game prototype</span></span>
+            <div class="work__text">
+              <h3><span data-copy="zh">深渊综合体</span><span data-copy="en">Abyss Complex</span></h3>
+              <p><span data-copy="zh">从 734 号综合体的地下分拣区出发，沿黑门电梯向上求生。</span><span data-copy="en">Start in the sorting area beneath Complex 734 and climb toward safety aboard the Black Door elevators.</span></p>
+            </div>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="abyss/index.html#between-rifts" hreflang="zh-CN">
+            <span class="work__type"><span data-copy="zh">游戏企划</span><span data-copy="en">Game project</span></span>
+            <div class="work__text">
+              <h3><span data-copy="zh">裂隙之间</span><span data-copy="en">Between the Fissures</span></h3>
+              <p><span data-copy="zh">裂隙事变之后，地面上的两方开始争夺这颗星球的未来。</span><span data-copy="en">After the Rift Incident, two sides fight over the future of the planet.</span></p>
+            </div>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="abyss/index.html?open=novel#index" hreflang="zh-CN">
+            <span class="work__type"><span data-copy="zh">小说</span><span data-copy="en">Fiction</span></span>
+            <div class="work__text">
+              <h3><span data-copy="zh">黯灭辉煌：重启</span><span data-copy="en">Abyss: Restart</span></h3>
+              <p><span data-copy="zh">与两部游戏共享世界观的小说。</span><span data-copy="en">A novel set in the same world as both games.</span></p>
+            </div>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="abyss/index.html?open=music#index" hreflang="zh-CN">
+            <span class="work__type"><span data-copy="zh">游戏原声</span><span data-copy="en">Soundtrack</span></span>
+            <div class="work__text">
+              <h3><span data-copy="zh">深渊综合体原声</span><span data-copy="en">Abyss Complex soundtrack</span></h3>
+              <p><span data-copy="zh">试听游戏的开场音乐和死亡音乐。</span><span data-copy="en">Listen to the main menu and death sequence tracks.</span></p>
+            </div>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section layout wrap" id="about" aria-labelledby="about-title">
+      <header class="section__intro">
+        <h2 id="about-title"><span data-copy="zh">关于我</span><span data-copy="en">About me</span></h2>
+      </header>
+      <div class="about__body">
+        <p class="about__intro">
+          <span data-copy="zh">我在探月学校读高一。一个间距不对，或者游戏界面有一层遮挡反了，我会翻回去继续改，直到顺眼、顺手。</span>
+          <span data-copy="en">I’m a tenth grader at Moonshot Academy. If the spacing feels off or a game interface covers the wrong thing, I go back and tweak it until it looks right and feels right to use.</span>
+        </p>
+        <p id="likes">
+          <span data-copy="zh">平时喜欢看漫画的分镜，玩靠机制讲故事的独立游戏。写设定时经常循环同一张后摇或游戏原声专辑。</span>
+          <span data-copy="en">I like studying manga panels and playing indie games that tell stories through their mechanics. When I’m worldbuilding, I usually have a post-rock album or game soundtrack on repeat.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="section layout wrap">
+        <header class="section__intro">
+          <h2 id="contact-title"><span data-copy="zh">合作与联系</span><span data-copy="en">Work with me</span></h2>
+          <p>
+            <span data-copy="zh">来信可以简单说说你在做什么、想让我一起做哪一部分，以及大概的时间安排。</span>
+            <span data-copy="en">Tell me what you’re making, where you’d like me to contribute, and roughly when you’d like to do it.</span>
+          </p>
+          <a class="email" href="mailto:3815337361@qq.com">3815337361@qq.com <span class="arrow" aria-hidden="true">↗</span></a>
+        </header>
+        <dl class="collaboration">
           <div>
-            <dt>交互网页与界面</dt>
-            <dd>一起做作品集、项目展示页或互动专题，从整理内容、设计界面到前端实现。</dd>
+            <dt><span data-copy="zh">网页与界面</span><span data-copy="en">Web &amp; interface design</span></dt>
+            <dd><span data-copy="zh">作品集、项目展示页和互动专题，从整理内容到页面实现。</span><span data-copy="en">Portfolios, project sites, and interactive features, from organizing the content to building the page.</span></dd>
           </div>
           <div>
-            <dt>Unity 游戏原型</dt>
-            <dd>把玩法做成可试玩的小样，一起试交互、菜单和关卡流程。</dd>
+            <dt><span data-copy="zh">Unity 原型</span><span data-copy="en">Unity prototypes</span></dt>
+            <dd><span data-copy="zh">把玩法做成可试玩的小样，一起试交互、菜单和关卡流程。</span><span data-copy="en">Turn a game idea into a playable prototype and try out its interactions, menus, and level flow.</span></dd>
           </div>
           <div>
-            <dt>科幻创作与联动</dt>
-            <dd>一起梳理世界观、写故事或做设定展示。也欢迎围绕《黯灭辉煌》的采访、分享和联动邀请。</dd>
+            <dt><span data-copy="zh">科幻共创</span><span data-copy="en">Sci-fi collaborations</span></dt>
+            <dd><span data-copy="zh">一起做设定、写故事，或聊《黯灭辉煌》的采访、分享和联动。</span><span data-copy="en">Develop settings and stories together, or get in touch about interviews, talks, and crossovers around the Abyss universe.</span></dd>
           </div>
         </dl>
-        <div class="card">
-          <p>有合作想法，可以来信说说你在做什么、希望我参与哪一部分，以及大概的时间安排。交流和试玩反馈也欢迎。</p>
-          <a href="mailto:3815337361@qq.com">3815337361@qq.com</a>
-        </div>
-      </section>
-
-      <section class="sec reveal" id="abyss">
-        <div class="sec__head">
-          <span class="sec__no">03 / PROJECT</span>
-          <h2 class="sec__title">黯灭辉煌</h2>
-          <p class="sec__note">小说、游戏、音乐三条线共用同一套坐标。</p>
-        </div>
-        <div class="abyss__lead">
-          <p>一个同时间线的科幻世界观：所有作品都发生在同一片宇宙里，彼此互为注脚。小说负责纵深，游戏负责可走进去，音乐负责情绪的那一层。</p>
-          <p>目前以世界观为骨架推进，三个方向并行，先把坐标定准，再往上长作品。</p>
-          <blockquote class="abyss__quote">一切文明的辉煌之光，都必然投下同样深重的阴影。</blockquote>
-        </div>
-        <ol class="works">
-          <li class="work"><span class="work__no">01</span><span class="work__name">《黯灭辉煌：重启》</span><span class="work__tag">NOVEL</span></li>
-          <li class="work"><span class="work__no">02</span><span class="work__name">《深渊综合体》</span><span class="work__tag">GAME</span></li>
-          <li class="work"><span class="work__no">03</span><span class="work__name">《黯灭辉煌：裂隙之间》</span><span class="work__tag">GAME</span></li>
-        </ol>
-        <div class="abyss__links">
-          <a href="abyss/index.html" data-page="abyss">作者档案 ↗</a>
-        </div>
-      </section>
-
-      <section class="sec reveal" id="likes">
-        <div class="sec__head">
-          <span class="sec__no">04 / TASTE</span>
-          <h2 class="sec__title">喜欢的东西</h2>
-          <p class="sec__note">四类，基本覆盖我平时输入的东西。</p>
-        </div>
-        <div class="likes">
-          <div class="like"><b>GAMES</b><p>偏独立与叙事向，喜欢靠机制讲故事的解法。</p></div>
-          <div class="like"><b>ANIME / MANGA</b><p>看分镜、看设定，也看别人怎么把世界观塞进画面。</p></div>
-          <div class="like"><b>MUSIC</b><p>后摇、电子、OST，写东西时循环同一张专辑。</p></div>
-          <div class="like"><b>READING</b><p>阅读与世界观设定，自己也搭同一时间线的宇宙。</p></div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer>
-      <span>© 2026 rainbow miao</span>
-      <span>hand-coded · no autopilot</span>
-    </footer>
-  </div>
-
-  <script>
-    /* 光标跟随 */
-    (() => {
-      const glow = document.getElementById('glow');
-      if (!glow) return;
-      if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      let tx = innerWidth / 2, ty = innerHeight * 0.3, cx = tx, cy = ty;
-      addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-      (function loop() {
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-        glow.style.left = cx + 'px'; glow.style.top = cy + 'px';
-        requestAnimationFrame(loop);
-      })();
-    })();
-
-    /* 滚动进场 */
-    (() => {
-      const items = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('on')); return; }
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
-      items.forEach(el => io.observe(el));
-    })();
-
-  </script>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__row wrap">
+      <small>© 2026 rainbow miao</small>
+      <a class="text-link" href="#top"><span data-copy="zh">回到顶部</span><span data-copy="en">Back to top</span><span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>
-
